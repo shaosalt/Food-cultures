@@ -86,7 +86,7 @@ html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Noto Sans TC
 </div>
 
 <script>
-const COUNTRIES=[["日本","Japan",36.2,138.25],["英國","United Kingdom",54.0,-2.5],["德國","Germany",51.2,10.4],["法國","France",46.6,2.4],["義大利","Italy",42.8,12.5],["西班牙","Spain",40.2,-3.7],["葡萄牙","Portugal",39.6,-8.0],["荷蘭","Netherlands",52.2,5.3],["比利時","Belgium",50.6,4.6],["瑞士","Switzerland",46.8,8.2],["奧地利","Austria",47.6,14.1],["瑞典","Sweden",62.0,15.0],["挪威","Norway",61.0,9.0],["丹麥","Denmark",56.0,9.5],["芬蘭","Finland",64.0,26.0],["冰島","Iceland",64.9,-18.5],["愛爾蘭","Ireland",53.2,-8.2],["波蘭","Poland",52.0,19.4],["捷克","Czechia",49.8,15.5],["匈牙利","Hungary",47.2,19.4],["希臘","Greece",39.0,22.0],["烏克蘭","Ukraine",49.0,31.4],["俄羅斯","Russia",58.0,50.0],["立陶宛","Lithuania",55.3,23.9],["克羅埃西亞","Croatia",45.1,15.2],["羅馬尼亞","Romania",45.9,25.0],["美國","United States",39.8,-98.6],["加拿大","Canada",56.1,-106.3],["墨西哥","Mexico",23.6,-102.5],["瓜地馬拉","Guatemala",15.5,-90.3],["哥倫比亞","Colombia",4.6,-74.1],["委內瑞拉","Venezuela",7.0,-66.0],["秘魯","Peru",-9.2,-75.0],["智利","Chile",-33.5,-70.7],["阿根廷","Argentina",-34.6,-64.0],["巴西","Brazil",-10.8,-52.9],["菲律賓","Philippines",12.9,122.8],["台灣","Taiwan",23.7,121.0],["中國","China",35.0,103.8],["南韓","South Korea",36.5,127.9],["泰國","Thailand",15.9,100.9],["越南","Vietnam",14.1,108.3],["印尼","Indonesia",-2.5,118.0],["印度","India",21.0,78.0],["澳洲","Australia",-25.3,134.0],["紐西蘭","New Zealand",-41.0,172.5],["南非","South Africa",-29.0,24.0],["埃及","Egypt",26.8,30.8],["衣索比亞","Ethiopia",9.1,40.5],["迦納","Ghana",7.9,-1.0],["奈及利亞","Nigeria",9.1,8.7],["肯亞","Kenya",0.0,37.9],["土耳其","Turkey",39.0,35.2],["黎巴嫩","Lebanon",33.9,35.9],["以色列","Israel",31.0,34.9],["馬爾他","Malta",35.9,14.4],["牙買加","Jamaica",18.1,-77.3],["古巴","Cuba",21.5,-79.5],["敘利亞","Syria",35.0,38.5]];
+const COUNTRIES=[["日本","Japan",36.2,138.25],["英國","United Kingdom",54.0,-2.5],["德國","Germany",51.2,10.4],["法國","France",46.6,2.4],["義大利","Italy",42.8,12.5],["西班牙","Spain",40.2,-3.7],["葡萄牙","Portugal",39.6,-8.0],["荷蘭","Netherlands",52.2,5.3],["比利時","Belgium",50.6,4.6],["瑞士","Switzerland",46.8,8.2],["奧地利","Austria",47.6,14.1],["瑞典","Sweden",62.0,15.0],["挪威","Norway",61.0,9.0],["丹麥","Denmark",56.0,9.5],["芬蘭","Finland",64.0,26.0],["冰島","Iceland",64.9,-18.5],["愛爾蘭","Ireland",53.2,-8.2],["波蘭","Poland",52.0,19.4],["捷克","Czechia",49.8,15.5],["匈牙利","Hungary",47.2,19.4],["希臘","Greece",39.0,22.0],["烏克蘭","Ukraine",49.0,31.4],["俄羅斯","Russia",58.0,50.0],["立陶宛","Lithuania",55.3,23.9],["克羅埃西亞","Croatia",45.1,15.2],["羅馬尼亞","Romania",45.9,25.0],["美國","United States",39.8,-98.6],["加拿大","Canada",56.1,-106.3],["墨西哥","Mexico",23.6,-102.5],["瓜地馬拉","Guatemala",15.5,-90.3],["哥倫比亞","Colombia",4.6,-74.1],["委內瑞拉","Venezuela",7.0,-66.0],["秘魯","Peru",-9.2,-75.0],["智利","Chile",-33.5,-70.7],["阿根廷","Argentina",-34.6,-64.0],["巴西","Brazil",-10.8,-52.9],["菲律賓","Philippines",12.9,122.8],["台灣","Taiwan",23.7,121.0],["中國","China",35.0,103.8],["南韓","South Korea",36.5,127.9],["泰國","Thailand",15.9,100.9],["越南","Vietnam",14.1,108.3],["印尼","Indonesia",-2.5,118.0],["印度","India",21.0,78.0],["澳洲","Australia",-25.3,134.0],["紐西蘭","New Zealand",-41.0,172.5],["南非","South Africa",-29.0,24.0],["埃及","Egypt",26.8,30.8],["衣索比亞","Ethiopia",9.1,40.5],["迦納","Ghana",7.9,-1.0],["奈及利亞","Nigeria",9.1,8.7],["肯亞","Kenya",0.0,37.9],["土耳其","Turkey",39.0,35.2],["黎巴嫩","Lebanon",33.9,35.9],["以色列","Israel",31.0,34.9],["馬爾他","Malta",35.9,14.4],["牙買加","Jamaica",18.1,-77.3],["古巴","Cuba",21.5,-79.5],["敘利亞","Syria",35.0,38.5],["盧森堡","Luxembourg",49.8,6.1],["法羅群島","Faroe Islands",62.0,-6.9],["格陵蘭","Greenland",71.7,-42.6],["列支敦士登","Liechtenstein",47.14,9.55],["摩納哥","Monaco",43.74,7.42],["安道爾","Andorra",42.55,1.6],["聖馬利諾","San Marino",43.94,12.46],["梵蒂岡","Vatican City",41.9,12.45]];
 const KEY="xmas-food-map-v1";
 const SAMPLES=[
  {id:"s1",country:"日本",title:"Japan - 肯德基炸雞",emoji:"🍗",desc:"1974 年肯德基推出「聖誕節要吃肯德基」(クリスマスにはケンタッキー) 行銷活動後，炸雞便成為日本聖誕大餐。許多家庭會提前數週預訂聖誕全家桶，平安夜的門市大排長龍，搭配草莓鮮奶油蛋糕一起享用。",img:""},
@@ -95,7 +95,39 @@ const SAMPLES=[
 ];
 let posts;
 try{posts=JSON.parse(localStorage.getItem(KEY));}catch(e){}
-if(!Array.isArray(posts)){posts=SAMPLES;save();}
+const N=(id,country,title,emoji,desc)=>({id,country,title,emoji,desc,img:""});
+const NEW=[
+N("n1","英國","UK - 烤火雞與聖誕布丁","🦃","烤火雞（Roast Turkey）與聖誕布丁（Christmas Pudding）。16 世紀亨利八世率先在聖誕節食用來自美洲的火雞；布丁傳統上需用 13 種材料象徵耶穌與十二門徒，並由家人由東向西攪拌以紀念東方三博士。"),
+N("n2","愛爾蘭","Ireland - 五香牛肉與百果餡餅","🥧","五香牛肉（Spiced Beef）與百果餡餅（Mince Pies）。在冰箱普及前，愛爾蘭人會用香料、糖和鹽醃製牛肉數週作為冬季節慶肉品；百果餡餅最早含有肉類與香料，象徵東方三博士獻上的禮物。"),
+N("n3","法國","France - 聖誕樹幹蛋糕與肥鵝肝","🪵","聖誕樹幹蛋糕（Bûche de Noël）與肥鵝肝（Foie Gras）。過去法國家庭會在壁爐燃燒一根粗木柴（Yule Log）祈求來年好運，隨著壁爐消失，19 世紀巴黎糕點師將其轉化為木柴造型的蛋糕。"),
+N("n4","德國","Germany - 史多倫麵包與聖誕烤鵝","🥖","史多倫麵包（Stollen）與聖誕烤鵝（Weihnachtsgans）。史多倫灑滿白色糖粉並裹成橢圓形，象徵「繈褓中的聖嬰耶穌」；中世紀聖馬丁節起就有冬季吃肥鵝的傳統，後延續至聖誕節。"),
+N("n5","奧地利","Austria - 香草新月餅乾與炸鯉魚","🌙","香草新月餅乾（Vanillekipferl）與炸鯉魚。新月造型據傳是為了慶祝 1683 年維也納之戰擊退鄂圖曼帝國（新月旗幟）；天主教平安夜忌紅肉，因此流行吃魚。"),
+N("n6","瑞士","Switzerland - 起司火鍋與烤起司","🧀","奶酪火鍋（Fondue）與烤起司（Raclette）。瑞士阿爾卑斯山區冬季大雪封山，人們習慣利用儲存的陳年起司、麵包與白葡萄酒加熱融化，全家人圍坐共享以驅寒。"),
+N("n7","荷蘭","Netherlands - 聖誕小圓餅與油炸球","🍩","荷蘭聖誕小圓餅（Kruidnoten）與油炸葡萄乾麵糰球（Oliebollen）。12 月初聖尼古拉斯節至聖誕期間，人們食用添加肉桂、丁香等東印度公司時期傳入香料的餅乾，象徵豐饒。"),
+N("n8","比利時","Belgium - 聖誕甜麵包與海鮮大餐","🦞","聖誕甜麵包（Cougnou）與海鮮大餐。Cougnou 麵包塑造成嬰兒耶穌的形狀；比利時臨海且天主教傳統深厚，平安夜常以生蠔、龍蝦等海鮮代替紅肉。"),
+N("n9","盧森堡","Luxembourg - 血腸配蘋果泥","🍎","血腸配蘋果泥（Träipen）與聖誕甜麵包（Stollen）。平安夜子夜彌撒結束後，傳統上會吃煎血腸搭配馬鈴薯泥與蘋果醬，這源自過去冬季宰殺牲畜、物盡其用的農村習俗。"),
+N("n10","瑞典","Sweden - 聖誕自助餐與番紅花麵包","🍞","聖誕自助餐（Julbord）與番紅花麵包（Lussekatter）。12 月 13 日聖露西亞節吃金黃色的番紅花麵包象徵黑暗冬季中的光明；平安夜的聖誕火腿（Julskinka）則源自北歐神話中獻祭野豬給豐饒之神弗雷（Freyr）的習俗。"),
+N("n11","挪威","Norway - 羊肋排與烤豬腹肉","🍖","羊肋排（Pinnekjøtt）與烤豬腹肉（Ribbe）。西部沿海地區因牧羊業發達，習慣將風乾鹽漬的羊肋排放在樺木枝上蒸熟，藉此保存肉類度過嚴冬。"),
+N("n12","丹麥","Denmark - 烤豬肉與杏仁米布丁","🌰","烤豬肉配焦糖馬鈴薯與杏仁米布丁（Risalamande）。米布丁中會藏入一顆完整杏仁，吃到的人可獲得「杏仁禮物」（Mandelgave），這項遊戲可追溯至 16 世紀歐洲宮廷的國王餅習俗。"),
+N("n13","芬蘭","Finland - 聖誕火腿與根莖烤泥","🥕","聖誕火腿（Joulukinkku）與胡蘿蔔／蕪菁烤泥（Laatikot）。根莖類蔬菜耐儲存，適合北極圈漫長冬季，烤製成濃郁的蔬菜泥搭配鹽漬慢烤火腿，是芬蘭家庭的核心年菜。"),
+N("n14","冰島","Iceland - 煙燻羊肉與葉子麵包","🍃","煙燻羊肉（Hangikjöt）與葉子麵包（Laufabrauð）。由於冰島麵粉稀缺，人們將麵團擀得極薄並刻出精緻幾何葉紋油炸，既省食材又具藝術性；煙燻羊肉則是傳統農牧保存智慧。"),
+N("n15","法羅群島","Faroe Islands - 風乾發酵羊肉","🐑","風乾發酵羊肉（Ræst kjøt）。群島氣候潮濕多風、缺乏木材煙燻，當地人利用海風自然風乾發酵羊肉，成為聖誕節最珍貴的傳統主菜。"),
+N("n16","格陵蘭","Greenland - 醃海雀與鯨魚皮","🐋","醃海雀（Kiviak）與鯨魚皮（Mattak）。在極地缺乏蔬果的環境下，生鯨魚皮富含維生素 C，而發酵海雀則是冬季儲存蛋白質的傳統方式，僅在聖誕等重大節慶享用。"),
+N("n17","列支敦士登","Liechtenstein - 起司麵疙瘩","🍲","起司麵疙瘩（Käsknöpfle）與聖誕餅乾。受阿爾卑斯山區飲食文化影響，這道以當地高山起司與洋蔥製作的溫暖麵食，是冬季家庭聚會的主角。"),
+N("n18","摩納哥","Monaco - 聖誕麵包與炸鱈魚","🫒","聖誕麵包（Pain de Noël）與炸鱈魚（Brandaminciun）。受普羅旺斯與熱那亞文化交融影響，聖誕麵包中央會放一顆核桃並用橄欖枝裝飾，象徵和平與豐收。"),
+N("n19","安道爾","Andorra - 山區野味燉菜與肉湯","🥘","庇里牛斯山野味燉菜（Civet）與聖誕肉湯（Escudella）。位於山區的安道爾在冬季常以獵捕的野豬或鹿肉慢燉紅酒，並搭配大型貝殼麵肉湯暖身。"),
+N("n20","聖馬利諾","San Marino - 千層蛋糕與肉餡餃","🍰","千層蛋糕（Torta Tre Monti）與手工肉餡餃（Cappelletti）。平安夜家庭會手工包製象徵「小帽子」的肉餡餃，煮在濃郁雞湯中，象徵團圓與祝福。"),
+N("n21","梵蒂岡","Vatican - 潘妮朵尼與海鮮晚餐","🐟","義式聖誕麵包（Panettone）與海鮮平安夜晚餐。遵循羅馬天主教傳統，平安夜守齋不吃陸地動物肉類，教廷與當地餐桌以魚類、海鮮搭配米蘭發源的果乾麵包慶祝。"),
+N("n22","馬爾他","Malta - 栗子可可熱飲與蜂蜜環","☕","栗子可可熱飲（Imbuljuta tal-Qastan）與蜂蜜環（Qagħaq tal-Għasel）。子夜彌撒後喝一杯用栗子、可可、丁香和橘皮煮成的濃稠熱飲，是馬爾他抵禦地中海濕冷冬夜的獨特傳統。")
+];
+if(!Array.isArray(posts)){posts=SAMPLES.filter(p=>p.id==="s1");}
+// 一次性加入新範例（不會覆蓋你自己新增或刪除的貼文）
+if(!localStorage.getItem(KEY+"-seed2")){
+  posts=posts.filter(p=>p.id!=="s2"&&p.id!=="s3");
+  NEW.forEach(n=>{if(!posts.some(p=>p.id===n.id))posts.push(n);});
+  try{localStorage.setItem(KEY+"-seed2","1");}catch(e){}
+  save();
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(posts));}catch(e){alert("儲存空間不足，圖片可能太大，建議改用圖片網址。");}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -221,6 +253,114 @@ $("save").onclick=()=>{
   setTimeout(()=>fly(id),150);
 };
 render();
+
+/* ---------- 聖誕氛圍：下雪 + 聖誕老人 ---------- */
+(function(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let on=localStorage.getItem("xmas-fx")!=="off"&&!reduce;
+  const cv=document.createElement("canvas");
+  cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:400";
+  const fx=document.createElement("div");
+  fx.style.cssText="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:450";
+  document.body.append(cv,fx);
+  const ctx=cv.getContext("2d");let W,H,flakes=[],dpr=Math.min(devicePixelRatio||1,2);
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(160,W*H/9000));
+    flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+0.8,v:Math.random()*0.9+0.5,p:Math.random()*6.28,s:Math.random()*0.02+0.005}));}
+  addEventListener("resize",size);size();
+  let t=0;
+  function snow(){
+    ctx.clearRect(0,0,W,H);
+    if(on&&!document.hidden){
+      t+=1;
+      for(const f of flakes){
+        f.y+=f.v;f.x+=Math.sin(t*f.s+f.p)*0.6+0.15;
+        if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
+        if(f.x>W+5)f.x=-5;
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);
+        ctx.fillStyle="rgba(255,255,255,"+(0.55+f.r/7)+")";
+        ctx.shadowColor="rgba(120,150,190,.55)";ctx.shadowBlur=3;ctx.fill();
+      }
+      ctx.shadowBlur=0;
+    }
+    requestAnimationFrame(snow);
+  }
+  snow();
+
+  function gift(x,y){
+    const g=document.createElement("div");g.textContent=["🎁","🎁","🎄","⭐","🍬"][Math.floor(Math.random()*5)];
+    g.style.cssText=`position:absolute;left:${x}px;top:${y}px;font-size:22px;transition:transform 1.6s ease-in,opacity 1.6s ease-in;opacity:1`;
+    fx.appendChild(g);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{g.style.transform=`translate(${(Math.random()-.5)*40}px,${110+Math.random()*90}px) rotate(${(Math.random()-.5)*120}deg)`;g.style.opacity="0";}));
+    setTimeout(()=>g.remove(),1800);
+  }
+  function santa(){
+    if(!on||document.hidden){return;}
+    const el=document.createElement("div");
+    if(!document.getElementById("santa-css")){
+      const st=document.createElement("style");st.id="santa-css";
+      st.textContent="@keyframes gal{from{transform:rotate(-40deg)}to{transform:rotate(40deg)}}@keyframes knee{from{transform:rotate(0)}to{transform:rotate(55deg)}}@keyframes bob{from{transform:translateY(-2.5px)}to{transform:translateY(2.5px)}}.leg{animation:gal .34s ease-in-out infinite alternate}.knee{animation:knee .34s ease-in-out infinite alternate}.bob{animation:bob .34s ease-in-out infinite alternate}";
+      document.head.appendChild(st);
+    }
+    const EXT={fa:"M-17 5 L-36 12 L-56 6",fb:"M-11 6 L-30 16 L-48 13",ba:"M20 5 L40 13 L60 8",bb:"M24 4 L42 10 L63 2"};
+    const GAT={fa:"M-17 5 L-25 18 L-14 26",fb:"M-11 6 L-17 20 L-6 28",ba:"M20 5 L15 19 L27 25",bb:"M24 4 L21 18 L34 24"};
+    const legp=(k,b)=>`<path d="${EXT[k]}"><animate attributeName="d" values="${EXT[k]};${GAT[k]};${EXT[k]}" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur=".56s" begin="${b}s" repeatCount="indefinite"/></path>`;
+    const deer=(tx,ty,nose,b)=>`<g transform="translate(${tx},${ty}) rotate(-10)"><g class="bob" style="animation-delay:${b}s">
+      <g fill="none" stroke-width="4">${legp('fa',b)}${legp('fb',b-.06)}${legp('ba',b-.14)}${legp('bb',b-.2)}</g>
+      <path d="M-27 -3 C-25 -13 -10 -14 2 -11 C12 -10 20 -13 27 -8 C32 -3 28 7 17 9 C6 6 -6 7 -14 9 C-23 9 -28 4 -27 -3Z" stroke-width="1.5"/>
+      <path d="M-24 -8 C-31 -17 -36 -25 -40 -33 L-31 -37 C-26 -26 -18 -17 -6 -12Z" stroke-width="1.5"/>
+      <path d="M-38 -31 C-44 -30 -52 -26 -55 -23 C-56 -21 -54 -20 -51 -21 C-46 -21 -42 -22 -36 -24 C-33 -26 -33 -32 -38 -31Z" stroke-width="1.2"/>
+      <path d="M-35 -33 L-29 -41 L-32 -31Z" stroke-width="1"/>
+      <path d="M27 -7 L37 -13 L32 0Z" stroke-width="1"/><ellipse cx="17" cy="1" rx="10" ry="9" stroke="none"/><ellipse cx="-16" cy="1" rx="8" ry="8" stroke="none"/>
+      <g fill="none" stroke-width="2"><path d="M-37 -33 C-38 -43 -41 -50 -39 -58 M-38 -42 C-43 -44 -47 -48 -49 -53 M-39 -50 C-34 -52 -30 -55 -30 -60 M-39 -55 C-43 -57 -45 -60 -44 -64"/><path d="M-34 -33 C-32 -42 -29 -48 -26 -54 M-31 -43 C-26 -45 -23 -48 -22 -52" stroke-width="1.6"/></g>
+      ${nose?'<circle cx="-55" cy="-22" r="3.2" fill="#ef4444" stroke="none"/><circle cx="-55" cy="-22" r="7.5" fill="#ef4444" stroke="none" opacity=".25"/>':''}
+    </g></g>`;
+    const R0="M388 68 Q220 100 40 52",RU="M386 58 Q220 70 40 52",RD="M390 72 Q220 112 40 52";
+    const kt="0;.1;.18;.26;.34;1",wd="3.4s";
+    el.innerHTML=`<svg viewBox="0 -10 560 150" width="100%" height="100%" style="overflow:visible;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))">
+      <g fill="#1e293b" stroke="#1e293b" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M100 62 L134 66 M190 70 L224 74 M280 78 L338 94" fill="none" stroke-width="1.3"/>
+        ${deer(70,62,true,0)}${deer(160,70,false,-0.15)}${deer(250,78,false,-0.3)}
+        <path d="M345 124 L500 124 C520 124 528 116 526 106" fill="none" stroke-width="4"/>
+        <path d="M345 124 C325 124 312 114 316 102 C319 94 330 94 331 101 C332 107 325 108 324 104" fill="none" stroke-width="3"/>
+        <path d="M376 124 L379 112 M470 124 L473 108" fill="none" stroke-width="3"/>
+        <path d="M324 64 C320 90 340 114 380 114 L494 114 C518 114 530 98 534 70 C524 92 510 96 494 96 L384 96 C366 96 354 86 352 72 C346 70 334 66 324 64Z"/>
+        <path d="M468 92 C460 68 480 48 504 54 C528 60 532 82 520 94Z" stroke="none"/><path d="M486 55 L491 44 L498 55" fill="none" stroke-width="2.4"/>
+        <path d="M403 96 C396 76 404 56 424 50 C446 46 462 62 458 96Z" stroke="none"/><path d="M416 54 C410 62 408 70 410 80" fill="none" stroke="#dbe9f4" stroke-opacity="0" />
+        <circle cx="429" cy="37" r="10.5" stroke="none"/>
+        <path d="M418 34 C416 14 436 4 456 14 C466 19 470 30 466 38 C460 30 450 29 440 31Z" stroke="none"/><circle cx="467" cy="40" r="5" stroke="none"/><path d="M418 32 L441 31" stroke-width="5" fill="none"/>
+        <path d="M419 42 C418 62 440 64 442 42Z" stroke="none"/>
+        <g><animateTransform attributeName="transform" type="rotate" values="0 413 58;22 413 58;-10 413 58;22 413 58;0 413 58;0 413 58" keyTimes="${kt}" dur="${wd}" repeatCount="indefinite"/>
+          <path d="M413 58 L388 68" stroke-width="7" fill="none"/><circle cx="388" cy="68" r="5" stroke="none"/></g>
+        <path d="${R0}" fill="none" stroke-width="1.4"><animate attributeName="d" values="${R0};${RU};${RD};${RU};${R0};${R0}" keyTimes="${kt}" dur="${wd}" repeatCount="indefinite"/></path>
+      </g></svg>
+      <div style="position:absolute;top:-22px;right:4%;background:#fff;color:#dc2626;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.2);white-space:nowrap">Ho ho ho! 聖誕快樂</div>`;
+    const sw=W<500?300:520,hgt=sw*150/560;
+    el.style.cssText=`position:absolute;left:0;top:0;width:${sw}px;height:${hgt}px;will-change:transform;transform-origin:50% 50%`;
+    fx.appendChild(el);
+    const base=H*(0.14+Math.random()*0.3),amp=18+Math.random()*22,dur=(W<500?8:11)+Math.random()*4;
+    const t0=performance.now();let lastDrop=0;
+    const dropper=Math.random()<0.75; // 有時只是路過，不送禮
+    (function step(now){
+      const p=(now-t0)/(dur*1000);
+      if(p>=1){el.remove();return;}
+      const x=W+20-(W+sw+40)*p,y=base+Math.sin(p*Math.PI*3)*amp;
+      el.style.transform=`translate(${x}px,${y}px) rotate(${-Math.cos(p*Math.PI*3)*5}deg)`;
+      if(dropper&&now-lastDrop>650&&x+sw*0.8>20&&x+sw*0.8<W-20){lastDrop=now;gift(x+sw*0.8,y+hgt*0.8);}
+      requestAnimationFrame(step);
+    })(t0);
+  }
+  (function schedule(){setTimeout(()=>{santa();schedule();},15000+Math.random()*20000);})();
+  setTimeout(santa,3500);
+
+  const b=document.createElement("button");
+  b.title="開關聖誕特效";
+  b.className="absolute bottom-28 right-6 z-[1000] w-11 h-11 rounded-full bg-white/95 shadow-lg text-xl flex items-center justify-center hover:bg-sky-50";
+  b.style.cssText="position:absolute";
+  const paint=()=>{b.textContent="❄️";b.style.opacity=on?"1":".45";};
+  b.onclick=()=>{on=!on;try{localStorage.setItem("xmas-fx",on?"on":"off");}catch(e){}paint();if(!on)fx.innerHTML="";};
+  paint();document.body.appendChild(b);
+})();
 </script>
 </body>
 </html>
