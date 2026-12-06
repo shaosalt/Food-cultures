@@ -86,7 +86,7 @@ html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Noto Sans TC
 </div>
 
 <script>
-const COUNTRIES=[["日本","Japan",36.2,138.25],["英國","United Kingdom",54.0,-2.5],["德國","Germany",51.2,10.4],["法國","France",46.6,2.4],["義大利","Italy",42.8,12.5],["西班牙","Spain",40.2,-3.7],["葡萄牙","Portugal",39.6,-8.0],["荷蘭","Netherlands",52.2,5.3],["比利時","Belgium",50.6,4.6],["瑞士","Switzerland",46.8,8.2],["奧地利","Austria",47.6,14.1],["瑞典","Sweden",62.0,15.0],["挪威","Norway",61.0,9.0],["丹麥","Denmark",56.0,9.5],["芬蘭","Finland",64.0,26.0],["冰島","Iceland",64.9,-18.5],["愛爾蘭","Ireland",53.2,-8.2],["波蘭","Poland",52.0,19.4],["捷克","Czechia",49.8,15.5],["匈牙利","Hungary",47.2,19.4],["希臘","Greece",39.0,22.0],["烏克蘭","Ukraine",49.0,31.4],["俄羅斯","Russia",58.0,50.0],["立陶宛","Lithuania",55.3,23.9],["克羅埃西亞","Croatia",45.1,15.2],["羅馬尼亞","Romania",45.9,25.0],["美國","United States",39.8,-98.6],["加拿大","Canada",56.1,-106.3],["墨西哥","Mexico",23.6,-102.5],["瓜地馬拉","Guatemala",15.5,-90.3],["哥倫比亞","Colombia",4.6,-74.1],["委內瑞拉","Venezuela",7.0,-66.0],["秘魯","Peru",-9.2,-75.0],["智利","Chile",-33.5,-70.7],["阿根廷","Argentina",-34.6,-64.0],["巴西","Brazil",-10.8,-52.9],["菲律賓","Philippines",12.9,122.8],["台灣","Taiwan",23.7,121.0],["中國","China",35.0,103.8],["南韓","South Korea",36.5,127.9],["泰國","Thailand",15.9,100.9],["越南","Vietnam",14.1,108.3],["印尼","Indonesia",-2.5,118.0],["印度","India",21.0,78.0],["澳洲","Australia",-25.3,134.0],["紐西蘭","New Zealand",-41.0,172.5],["南非","South Africa",-29.0,24.0],["埃及","Egypt",26.8,30.8],["衣索比亞","Ethiopia",9.1,40.5],["迦納","Ghana",7.9,-1.0],["奈及利亞","Nigeria",9.1,8.7],["肯亞","Kenya",0.0,37.9],["土耳其","Turkey",39.0,35.2],["黎巴嫩","Lebanon",33.9,35.9],["以色列","Israel",31.0,34.9],["馬爾他","Malta",35.9,14.4],["牙買加","Jamaica",18.1,-77.3],["古巴","Cuba",21.5,-79.5],["敘利亞","Syria",35.0,38.5],["盧森堡","Luxembourg",49.8,6.1],["法羅群島","Faroe Islands",62.0,-6.9],["格陵蘭","Greenland",71.7,-42.6],["列支敦士登","Liechtenstein",47.14,9.55],["摩納哥","Monaco",43.74,7.42],["安道爾","Andorra",42.55,1.6],["聖馬利諾","San Marino",43.94,12.46],["梵蒂岡","Vatican City",41.9,12.45]];
+const COUNTRIES=[["日本","Japan",36.2,138.25],["英國","United Kingdom",54.0,-2.5],["德國","Germany",51.2,10.4],["法國","France",46.6,2.4],["義大利","Italy",42.8,12.5],["西班牙","Spain",40.2,-3.7],["葡萄牙","Portugal",39.6,-8.0],["荷蘭","Netherlands",52.2,5.3],["比利時","Belgium",50.6,4.6],["瑞士","Switzerland",46.8,8.2],["奧地利","Austria",47.6,14.1],["瑞典","Sweden",62.0,15.0],["挪威","Norway",61.0,9.0],["丹麥","Denmark",56.0,9.5],["芬蘭","Finland",64.0,26.0],["冰島","Iceland",64.9,-18.5],["愛爾蘭","Ireland",53.2,-8.2],["波蘭","Poland",52.0,19.4],["捷克","Czechia",49.8,15.5],["匈牙利","Hungary",47.2,19.4],["希臘","Greece",39.0,22.0],["烏克蘭","Ukraine",49.0,31.4],["俄羅斯","Russia",58.0,50.0],["立陶宛","Lithuania",55.3,23.9],["克羅埃西亞","Croatia",45.1,15.2],["羅馬尼亞","Romania",45.9,25.0],["美國","United States",39.8,-98.6],["加拿大","Canada",56.1,-106.3],["墨西哥","Mexico",23.6,-102.5],["瓜地馬拉","Guatemala",15.5,-90.3],["哥倫比亞","Colombia",4.6,-74.1],["委內瑞拉","Venezuela",7.0,-66.0],["秘魯","Peru",-9.2,-75.0],["智利","Chile",-33.5,-70.7],["阿根廷","Argentina",-34.6,-64.0],["巴西","Brazil",-10.8,-52.9],["菲律賓","Philippines",12.9,122.8],["台灣","Taiwan",23.7,121.0],["中國","China",35.0,103.8],["韓國","South Korea",36.5,127.9],["泰國","Thailand",15.9,100.9],["越南","Vietnam",14.1,108.3],["印尼","Indonesia",-2.5,118.0],["印度","India",21.0,78.0],["澳洲","Australia",-25.3,134.0],["紐西蘭","New Zealand",-41.0,172.5],["南非","South Africa",-29.0,24.0],["埃及","Egypt",26.8,30.8],["衣索比亞","Ethiopia",9.1,40.5],["迦納","Ghana",7.9,-1.0],["奈及利亞","Nigeria",9.1,8.7],["肯亞","Kenya",0.0,37.9],["土耳其","Turkey",39.0,35.2],["黎巴嫩","Lebanon",33.9,35.9],["以色列","Israel",31.0,34.9],["馬爾他","Malta",35.9,14.4],["牙買加","Jamaica",18.1,-77.3],["古巴","Cuba",21.5,-79.5],["敘利亞","Syria",35.0,38.5],["盧森堡","Luxembourg",49.8,6.1],["法羅群島","Faroe Islands",62.0,-6.9],["格陵蘭","Greenland",71.7,-42.6],["列支敦士登","Liechtenstein",47.14,9.55],["摩納哥","Monaco",43.74,7.42],["安道爾","Andorra",42.55,1.6],["聖馬利諾","San Marino",43.94,12.46],["梵蒂岡","Vatican City",41.9,12.45],["賽普勒斯","Cyprus",35.1,33.4],["斯洛維尼亞","Slovenia",46.15,14.99],["塞爾維亞","Serbia",44.0,21.0],["波士尼亞與赫塞哥維納","Bosnia and Herzegovina",43.9,17.7],["蒙特內哥羅","Montenegro",42.7,19.4],["北馬其頓","North Macedonia",41.6,21.7],["阿爾巴尼亞","Albania",41.15,20.17],["保加利亞","Bulgaria",42.7,25.5],["摩爾多瓦","Moldova",47.4,28.4],["斯洛伐克","Slovakia",48.7,19.7],["白俄羅斯","Belarus",53.7,27.95],["拉脫維亞","Latvia",56.9,24.6],["愛沙尼亞","Estonia",58.6,25.0],["喬治亞","Georgia",42.3,43.4],["亞美尼亞","Armenia",40.1,45.0],["亞塞拜然","Azerbaijan",40.4,47.6],["哈薩克","Kazakhstan",48.0,66.9],["宏都拉斯","Honduras",14.8,-86.6],["薩爾瓦多","El Salvador",13.8,-88.9],["尼加拉瓜","Nicaragua",12.9,-85.2],["哥斯大黎加","Costa Rica",9.75,-83.75],["巴拿馬","Panama",8.5,-80.8],["貝里斯","Belize",17.2,-88.5],["百慕達","Bermuda",32.3,-64.75],["波多黎各","Puerto Rico",18.2,-66.5],["多明尼加","Dominican Republic",18.9,-70.5],["海地","Haiti",19.0,-72.7],["千里達及托巴哥","Trinidad and Tobago",10.5,-61.3],["巴貝多","Barbados",13.19,-59.54],["巴哈馬","Bahamas",24.7,-77.8],["聖露西亞","Saint Lucia",13.9,-60.97],["格瑞那達","Grenada",12.1,-61.68],["厄瓜多","Ecuador",-1.4,-78.4],["玻利維亞","Bolivia",-16.7,-64.7],["巴拉圭","Paraguay",-23.4,-58.4],["烏拉圭","Uruguay",-32.8,-56.0],["蓋亞那","Guyana",4.9,-58.9],["蘇利南","Suriname",4.0,-56.0],["香港","Hong Kong",22.35,114.15],["澳門","Macau",22.2,113.55],["斯里蘭卡","Sri Lanka",7.87,80.7],["新加坡","Singapore",1.35,103.82],["馬來西亞","Malaysia",4.2,102.0],["東帝汶","Timor-Leste",-8.8,125.9],["約旦","Jordan",31.2,36.5],["斐濟","Fiji",-17.7,178.1],["薩摩亞","Samoa",-13.75,-172.1]];
 const KEY="xmas-food-map-v1";
 const SAMPLES=[
  {id:"s1",country:"日本",title:"Japan - 肯德基炸雞",emoji:"🍗",desc:"1974 年肯德基推出「聖誕節要吃肯德基」(クリスマスにはケンタッキー) 行銷活動後，炸雞便成為日本聖誕大餐。許多家庭會提前數週預訂聖誕全家桶，平安夜的門市大排長龍，搭配草莓鮮奶油蛋糕一起享用。",img:""},
@@ -126,6 +126,100 @@ if(!localStorage.getItem(KEY+"-seed2")){
   posts=posts.filter(p=>p.id!=="s2"&&p.id!=="s3");
   NEW.forEach(n=>{if(!posts.some(p=>p.id===n.id))posts.push(n);});
   try{localStorage.setItem(KEY+"-seed2","1");}catch(e){}
+  save();
+}
+const NEW2=`n23|義大利|Italy - 黃金麵包、水果麵包與七魚宴|🥮|黃金麵包（Pandoro）、水果麵包（Panettone）與七魚宴（Festa dei Sette Pesci）。天主教規定平安夜禁肉，義大利南部發展出吃七種海鮮的習俗（七象徵聖經中的圓滿數字）；北方米蘭與維洛納則各自發展出果乾麵包與撒糖粉的八角星形蛋糕。
+n24|西班牙|Spain - 牛軋糖與烤乳豬|🍯|牛軋糖（Turrón）與烤乳豬（Cochinillo）。Turrón 源自摩爾人（阿拉伯）統治時期留下的蜂蜜杏仁甜點文化，成為西班牙聖誕必備伴手禮。
+n25|葡萄牙|Portugal - 水煮鹽漬鱈魚與國王蛋糕|🐟|聖誕水煮鹽漬鱈魚（Bacalhau da Consoada）與國王蛋糕（Bolo Rei）。大航海時代葡萄牙船隊在紐芬蘭捕獲大量鱈魚並鹽漬保存，因價格親民且符合平安夜禁肉規定，成為國民聖誕主菜。
+n26|希臘|Greece - 蜂蜜核桃餅乾與杏仁糖霜餅乾|🍪|蜂蜜核桃餅乾（Melomakarona）與杏仁糖霜餅乾（Kourabiedes）。希臘人認為蜂蜜是生命與祝福的象徵，撒滿白糖粉的 Kourabiedes 則象徵冬日白雪。
+n27|賽普勒斯|Cyprus - 葡萄乾餡餅與烤豬肉|🥖|葡萄乾餡餅（Vasilopitta）與烤豬肉。在新年與聖誕期間烤製藏有硬幣的麵包，切麵包時第一塊獻給基督、第二塊給聖母，吃到硬幣者全年好運。
+n28|克羅埃西亞|Croatia - 烤火雞配麵餅與炸麵球|🦃|烤火雞配麵餅（Purica s mlincima）與炸麵球（Fritule）。沿海地區平安夜吃鹽漬鱈魚，內陸地區則流行吃烤火雞搭配吸收了肉汁的烤麵餅。
+n29|斯洛維尼亞|Slovenia - 核桃捲|🌰|核桃捲（Potica）。這道將薄麵皮塗滿核桃、蜂蜜與龍蒿草捲起烘焙的糕點，被視為斯洛維尼亞的國家象徵，外形如皇冠，代表聖誕的莊嚴。
+n30|塞爾維亞|Serbia - 聖誕圓麵包與烤乳豬|🐖|聖誕圓麵包（Česnica）與烤乳豬。東正教聖誕節在 1 月 7 日，經過 40 天齋戒後，家人在聖誕早晨掰開藏有硬幣、山茱萸樹枝（象徵健康）的圓麵包，並大口吃烤乳豬開齋。
+n31|波士尼亞與赫塞哥維納|Bosnia and Herzegovina - 高麗菜肉捲與果仁蜜餅|🥬|高麗菜肉捲（Sarma）與果仁蜜餅（Baklava）。受鄂圖曼帝國歷史影響，聖誕餐桌上常見酸高麗菜包肉末米飯，甜點則端出層層酥脆的糖漿堅果餅。
+n32|蒙特內哥羅|Montenegro - 風乾火腿與聖誕圓麵包|🥓|風乾火腿（Njeguški pršut）與聖誕圓麵包。高山與海風交匯處風乾的火腿是當地驕傲，搭配東正教齋戒結束後的豐盛烤肉宴。
+n33|北馬其頓|North Macedonia - 無油素食宴與硬幣麵包|🫘|平安夜無油素食宴（Posna trpeza）與硬幣麵包（Pogacha）。平安夜嚴格遵守東正教素食規定，只吃豆類、核桃、果乾與無油烘焙的麵包。
+n34|阿爾巴尼亞|Albania - 烤羊肉與果仁蜜餅|🐏|烤羊肉與果仁蜜餅（Baklava）。經歷無神論時期後宗教復興，阿爾巴尼亞基督徒家庭在聖誕節會準備盛大的烤全羊與巴爾幹風味甜點慶祝。
+n35|保加利亞|Bulgaria - 奇數道素食平安夜|🫑|奇數道素食平安夜（Budni Vecher）。平安夜必須準備 7、9 或 11 道全素菜餚（如甜椒鑲豆子、南瓜派），奇數象徵好運與生命延續，且餐桌整晚不收，供祖先靈魂享用。
+n36|羅馬尼亞|Romania - 高麗菜肉捲與甜核桃麵包|🥬|高麗菜肉捲（Sarmale）與甜核桃麵包（Cozonac）。傳統農村在 12 月 20 日「聖伊格納修斯日」宰殺年豬，聖誕節便用新鮮豬肉製作酸菜肉捲與肉凍（Piftie）。
+n37|摩爾多瓦|Moldova - 高麗菜肉捲與炸麵糰|🥨|高麗菜肉捲與炸麵糰（Crăciunel）。人們會烤製成 8 字形或十字形的聖誕小麵包掛在聖像旁，象徵太陽輪迴與基督救贖。
+n38|波蘭|Poland - 平安夜十二道無肉大餐|🥟|平安夜十二道無肉大餐（Wigilia）與甜菜根湯（Barszcz）。12 道菜象徵耶穌 12 門徒與一年 12 個月，不能有肉類；餐桌上會多擺一副餐具，留給意外到訪的旅人或逝去親人。
+n39|捷克|Czechia - 炸鯉魚配馬鈴薯沙拉|🐟|炸鯉魚配馬鈴薯沙拉。中世紀起捷克波希米亞地區修建了大量魚塘養殖鯉魚，因平安夜禁紅肉，鯉魚成為平價又應景的節慶主菜；部分人甚至會把魚鱗放進錢包求財。
+n40|斯洛伐克|Slovakia - 酸菜蘑菇湯與蜂蜜威化餅|🍯|酸菜蘑菇湯（Kapustnica）與蜂蜜威化餅（Oblátky）。平安夜晚餐開始前，全家會吃塗有蜂蜜與大蒜的薄威化餅，蜂蜜象徵甜蜜，大蒜象徵健康驅邪。
+n41|匈牙利|Hungary - 漁夫湯與罌粟籽捲|🍲|漁夫湯（Halászlé）與罌粟籽捲（Bejgli）。多瑙河與蒂薩河流域盛產淡水魚，紅椒粉熬煮的魚湯符合平安夜禁肉規定；罌粟籽則象徵財富與多子多孫。
+n42|烏克蘭|Ukraine - 甜麥粥與十二道平安夜素菜|🌾|甜麥粥（Kutia）與十二道平安夜素菜（Sviata Vecheria）。Kutia 由煮熟的小麥粒、罌粟籽、核桃和蜂蜜製成，小麥象徵復活與永生，是烏克蘭聖誕最神聖的第一道菜。
+n43|白俄羅斯|Belarus - 甜麥粥與蘑菇煎餅|🍄|甜麥粥（Kuccia）與蘑菇煎餅。與烏克蘭相似，平安夜餐桌下會鋪上乾草，紀念耶穌誕生在馬槽中，並以穀物和蜂蜜粥祈求來年農作豐收。
+n44|立陶宛|Lithuania - 平安夜十二道素食與罌粟籽奶|🥛|平安夜十二道素食（Kūčios）與罌粟籽奶（Aguonų pienas）。立陶宛是歐洲最後皈依基督教的國家，保留了濃厚的自然崇拜色彩，小麵糰（Kūčiukai）浸泡在磨碎的罌粟籽甜奶中食用，象徵與祖先靈魂共餐。
+n45|拉脫維亞|Latvia - 灰豌豆配培根|🫛|灰豌豆配培根（Pelēkie zirņi ar speķi）。圓形的灰豌豆在拉脫維亞民間傳說中象徵眼淚，人們相信在聖誕節把整盤豌豆吃光，來年就不會流淚。
+n46|愛沙尼亞|Estonia - 血腸配酸菜與越橘醬|🍽️|血腸（Verivorst）配酸菜與越橘醬。愛沙尼亞聖誕美食重口味且紮實，烤得香脆的血腸搭配微酸的越橘醬，源自北歐與波羅的海冬季保存食材的傳統。
+n47|俄羅斯|Russia - 甜麥粥與俄式沙拉|🥗|甜麥粥（Sochivo）與俄式沙拉（Olivier Salad）。東正教 1 月 7 日聖誕節結束齋戒後，除了宗教性的麥粥，蘇聯時期流傳下來的馬鈴薯火腿沙拉也是冬季節慶必備。
+n48|喬治亞|Georgia - 核桃醬雞肉與教堂蠟燭糖|🌰|核桃醬雞肉（Satsivi）與教堂蠟燭糖（Churchkhela）。東正教聖誕前需齋戒，聖誕當天（1 月 7 日）便以濃郁的核桃大蒜醬燉煮火雞或雞肉慶祝，核桃是高加索山區豐饒的象徵。
+n49|亞美尼亞|Armenia - 葡萄乾抓飯與魚類|🍚|葡萄乾抓飯（Ghapama / Pilaf）與魚類。亞美尼亞使徒教會在 1 月 6 日慶祝聖誕，白米飯象徵純潔的世界，葡萄乾與杏仁則象徵信仰基督的人們散佈世界各地。
+n50|亞塞拜然|Azerbaijan - 番紅花抓飯與堅果甜點|🍚|番紅花抓飯（Plov）與堅果甜點。雖然以穆斯林為主，但巴庫等地的基督教社群與世俗家庭在年末節慶會製作象徵陽光與富足的黃金抓飯。
+n51|哈薩克|Kazakhstan - 手抓羊肉與俄式聖誕蛋糕|🍖|手抓羊肉（Beshbarmak）與俄式聖誕蛋糕。當地東正教徒在 1 月 7 日聖誕節融合了游牧民族的隆重羊肉宴與斯拉夫節慶糕點。
+n52|美國|USA - 烤火雞、釉面火腿與蛋酒|🦃|烤火雞、釉面火腿與蛋酒（Eggnog）。火雞是北美原生禽類，肉多適合大家庭分享；蛋酒源自中世紀英國貴族的熱牛奶酒，傳入美國後加入當地盛產的蘭姆酒或波本威士忌。
+n53|加拿大|Canada - 法式肉派與烤火雞|🥧|法式肉派（Tourtière）與烤火雞。魁北克地區在平安夜子夜彌撒後必吃用豬肉、牛肉和丁香、肉桂香料烘烤的肉派，源自 17 世紀法國移民的冬季儲糧智慧。
+n54|墨西哥|Mexico - 玉米粽、鱈魚燉菜與熱水果酒|🌽|玉米粽（Tamales）、鹽醃鱈魚燉菜（Bacalao）與熱水果酒（Ponche）。Tamales 源自阿茲特克與馬雅文明，用玉米葉包裹玉米麵糰與肉餡蒸熟，聖誕期間全家一起動手包製，象徵家族凝聚力。
+n55|瓜地馬拉|Guatemala - 紅醬玉米粽與熱水果甜飲|🌽|紅醬玉米粽（Tamales Colorados）與熱水果甜飲（Ponche de Frutas）。在瓜地馬拉，聖誕夜午夜鐘響時吃用香蕉葉包裹的紅醬玉米粽是神聖儀式，搭配木瓜、鳳梨和肉桂熬煮的熱飲驅寒。
+n56|宏都拉斯|Honduras - 豬肉玉米粽與炸甜麵包圈|🫔|豬肉玉米粽（Nacatamales）與炸甜麵包圈（Torrejas）。Nacatamales 體積比一般玉米粽大，內含豬肉、米飯、馬鈴薯與橄欖；甜點則是將麵包浸泡蛋液油炸後淋上黑糖漿。
+n57|薩爾瓦多|El Salvador - 火雞三明治|🥪|薩爾瓦多式火雞三明治（Panes con Pavo）。將燉煮入味的火雞肉撕碎，夾入法式麵包中，淋上番茄香料醬汁與水田芥、蘿蔔片，是當地聖誕夜最受歡迎的街頭與家庭美食。
+n58|尼加拉瓜|Nicaragua - 釀雞與豬肉玉米粽|🐔|釀雞（Gallina Rellena）與豬肉玉米粽（Nacatamal）。尼加拉瓜聖誕大餐會將整隻母雞塞入豬肉末、葡萄乾、橄欖與蔬菜烘烤，融合了西班牙與原住民風味。
+n59|哥斯大黎加|Costa Rica - 聖誕玉米粽與蛋酒|🫔|聖誕玉米粽（Tamales Navideños）與蛋酒（Rompope）。家家戶戶在 12 月初就開始大量製作玉米粽，並相互贈送給鄰居與親友，比較誰家的配方最好吃。
+n60|巴拿馬|Panama - 葡萄乾米飯、火腿與水果蛋糕|🍰|葡萄乾米飯（Arroz con Guandú）、火腿與聖誕水果蛋糕（Dulce de Frutas）。受加勒比海與運河建造時期西印度群島勞工文化影響，黑蘭姆酒浸泡數月的重口味水果蛋糕是必備甜點。
+n61|貝里斯|Belize - 火雞晚餐、黑蛋糕與蘭姆酒蛋酒|🥃|火雞晚餐配黑蛋糕（Black Cake）與蘭姆酒蛋酒（Rumpopo）。受英國殖民與克里奧爾文化影響，貝里斯人在聖誕節吃烤火雞搭配豆子飯，並飲用加入肉荳蔻的蘭姆酒蛋酒。
+n62|百慕達|Bermuda - 木薯派|🥧|木薯派（Cassava Pie）。17 世紀英國殖民者在百慕達發現原住民種植的木薯，將磨碎的木薯與大量雞蛋、奶油、糖和肉桂烘烤成鹹甜交織的派，配烤火雞食用。
+n63|牙買加|Jamaica - 咖哩山羊、烤火腿與紅花飲|🌺|咖哩山羊、烤火腿與紅花飲（Sorrel）。12 月正好是紅色洛神花（Sorrel）盛產季，牙買加人將其與生薑、丁香和蘭姆酒熬煮成深紅色聖誕特飲，搭配浸泡蘭姆酒長達一年的黑水果蛋糕。
+n64|古巴|Cuba - 慢烤全豬與黑豆飯|🐖|慢烤全豬（Lechón Asado）與黑豆飯（Moros y Cristianos）。平安夜（Nochebuena）古巴人會在後院挖坑或用炭火慢烤一整頭醃漬大蒜酸橙汁的小豬，搭配木薯泥（Yuca con Mojo）。
+n65|波多黎各|Puerto Rico - 烤乳豬、綠香蕉粽與椰子蛋酒|🥥|烤乳豬（Lechón）、綠香蕉粽（Pasteles）與椰子蛋酒（Coquito）。用綠香蕉與芋頭磨泥包裹豬肉蒸熟的 Pasteles 是無可取代的節日料理，Coquito 則是用椰奶、煉乳和白蘭姆酒調製的熱帶版蛋酒。
+n66|多明尼加|Dominican Republic - 烤豬肩與木豆飯|🍖|烤豬肩（Cerdo Asado）與木豆飯（Moro de Guandules）。聖誕夜家族聚會必備炭烤豬肉，搭配椰奶煮成的木豆米飯與俄羅斯馬鈴薯沙拉（Ensalada Rusa）。
+n67|海地|Haiti - 克里奧爾燉肉與肉餡酥餅|🥟|克里奧爾燉肉（Griot）與肉餡酥餅（Pâté）。平安夜上完教堂後，海地家庭會享用炸豬肉塊配酸辣高麗菜絲（Pikliz），以及熱可可與新鮮麵包。
+n68|千里達及托巴哥|Trinidad and Tobago - 玉米粉肉餅、木槿花飲與薑汁啤酒|🌺|玉米粉肉餅（Pastelles）、木槿花飲（Sorrel）與薑汁啤酒。受鄰近委內瑞拉西班牙文化影響，千里達人在聖誕節必吃香蕉葉包肉餡玉米餅，並喝自製發酵的辣薑汁啤酒（Ginger Beer）。
+n69|巴貝多|Barbados - 烤釉面火腿與木豆飯|🍖|烤釉面火腿與木豆飯（Jug-Jug）。Jug-Jug 源自蘇格蘭移民的羊雜碎（Haggis），改良為用木豆、高粱粉、鹽漬牛肉和豬肉煮成的濃稠鹹食，是巴貝多獨有的聖誕菜餚。
+n70|巴哈馬|Bahamas - 烤火雞、火腿與番石榴布丁|🍈|烤火雞、火腿與番石榴布丁（Guava Duff）。巴哈馬人會將當地盛產的番石榴捲入麵糰蒸熟，淋上溫暖的蘭姆酒奶油醬，作為聖誕大餐的壓軸甜點。
+n71|聖露西亞|Saint Lucia - 黑蛋糕與木槿花茶|🍵|黑蛋糕（Black Cake）與木槿花茶。受英法雙重殖民歷史影響，聖誕節家家戶戶都會烤製用焦糖與蘭姆酒浸漬果乾製成的深色蛋糕。
+n72|格瑞那達|Grenada - 肉荳蔻香料火腿與油煮鍋|🌿|肉荳蔻香料火腿與油煮鍋（Oil Down）。被譽為「香料之島」的格瑞那達，在聖誕火腿與熱飲中大量使用新鮮肉荳蔻與肉桂，展現本地香料產業特色。
+n73|巴西|Brazil - 烤火雞、切斯特雞與法式吐司|🍞|烤火雞（Chester）、切斯特雞與法式吐司（Rabanada）。受葡萄牙殖民影響，巴西聖誕夜必吃淋滿肉桂糖粉的 Rabanada；由於正值夏天，餐桌上也會出現大量熱帶水果與冷盤火腿。
+n74|阿根廷|Argentina - 冷切小牛肉配鮪魚醬與炭烤肉|🥩|冷切小牛肉配鮪魚醬（Vitel Toné）與炭烤肉（Asado）。12 月底阿根廷正值酷暑，19 世紀義大利移民帶來的「水煮小牛肉佐鮪魚酸豆美乃滋冷盤」因清爽開胃，成為阿根廷國民聖誕菜。
+n75|智利|Chile - 聖誕水果麵包與猴子尾巴酒|🍹|聖誕水果麵包（Pan de Pascua）與猴子尾巴酒（Cola de Mono）。Pan de Pascua 是加入生薑與蜂蜜的深色果乾蛋糕；Cola de Mono 則是用白蘭地、咖啡、牛奶與肉桂調製的冰涼雞尾酒，適合南半球夏夜。
+n76|秘魯|Peru - 熱巧克力配水果麵包與烤火雞|🍫|熱巧克力配義大利水果麵包（Panetón）與烤火雞。儘管 12 月秘魯沿海正值夏天，但受安第斯山區可可文化與 19 世紀義大利移民影響，平安夜喝濃稠香料熱巧克力配 Panetón 是全民傳統。
+n77|哥倫比亞|Colombia - 油炸起司球與玉米甜布丁|🧀|油炸起司球（Buñuelos）與玉米甜布丁（Natilla）。從 12 月 16 日「九日敬禮」（Novena）開始，哥倫比亞人每晚聚會祈禱並享用外酥內軟的起司球與肉桂玉米布丁。
+n78|委內瑞拉|Venezuela - 香蕉葉包肉粽與火腿麵包|🍃|香蕉葉包肉粽（Hallaca）與火腿麵包（Pan de Jamón）。Hallaca 將牛肉、豬肉、雞肉、橄欖和葡萄乾包入玉米麵糰與香蕉葉中水煮，象徵西班牙殖民者、非洲奴隸與原住民三種文化的融合。
+n79|厄瓜多|Ecuador - 烤火雞配果乾飯與炸麵餅|🥘|烤火雞配果乾飯與炸麵餅（Pristiños）。厄瓜多聖誕節會吃淋上黑糖漿（Miel de Panela）的皇冠形炸麵餅，並搭配香料熱紅酒（Vino Hervido）在安第斯山城度過涼爽夜晚。
+n80|玻利維亞|Bolivia - 辣味雞肉玉米湯|🍲|辣味雞肉玉米湯（Picana）。平安夜子夜彌撒後，玻利維亞家庭會喝一碗由雞肉、牛肉、玉米、馬鈴薯、葡萄乾和微辣香料慢燉而成的熱湯，象徵豐盛與溫暖。
+n81|巴拉圭|Paraguay - 玉米鹹蛋糕與烤肉|🌽|巴拉圭玉米鹹蛋糕（Sopa Paraguaya）與烤肉。儘管名字叫「湯（Sopa）」，它其實是用玉米粉、起司、洋蔥和牛奶烤成的鹹蛋糕，源於 19 世紀總統廚師不小心把玉米湯煮得太稠的歷史典故。
+n82|烏拉圭|Uruguay - 炭烤全羊與牛軋糖|🐑|炭烤全羊（Cordero）與牛軋糖（Turrón）。烏拉圭畜牧業發達，聖誕節正值夏季，全家人會在戶外庭院生火烤小羔羊，餐後則延續西班牙傳統吃牛軋糖與水果乾。
+n83|蓋亞那|Guyana - 胡椒燉肉與薑汁啤酒|🌶️|胡椒燉肉（Pepperpot）與薑汁啤酒。源自南美印第安原住民的保存食譜，用木薯萃取的深色醬汁（Cassareep）慢燉牛肉或豬肉，因具有天然防腐作用，聖誕期間會煮一大鍋連續吃好幾天。
+n84|蘇利南|Suriname - 多族裔聖誕拼盤|🍽️|多族裔聖誕拼盤（Pom 與烤火腿）。蘇利南融合了荷蘭、非裔、印度與爪哇文化，聖誕餐桌上常見以大葉芋泥和雞肉烘烤而成的猶太-克里奧爾料理「Pom」。
+n85|日本|Japan - 肯德基炸雞與草莓鮮奶油蛋糕|🍗|肯德基炸雞與草莓鮮奶油蛋糕。1974 年肯德基推出「聖誕節就是要吃肯德基」行銷活動，成功填補日本缺乏聖誕傳統的空白；紅白配色的草莓鮮奶油蛋糕則由不二家推廣，象徵日本戰後經濟起飛的喜悅與好運。
+n86|韓國|South Korea - 聖誕蛋糕與烤肉|🎂|聖誕海綿蛋糕或冰淇淋蛋糕與烤肉。韓國基督徒比例約佔三成且聖誕節為國定假日，人們習慣買裝飾華麗的鮮奶油或冰淇淋蛋糕與情侶、家人分享，並外出吃韓式烤肉。
+n87|台灣|Taiwan - 聖誕大餐與薑餅屋、熱紅酒|🍷|聖誕大餐（烤雞、牛排）與薑餅屋／熱紅酒。台灣雖非基督教國家，但受西方文化與商圈節慶活動影響，年輕族群與家庭習慣在聖誕夜聚餐吃烤雞或牛排，市集也流行喝熱紅酒。
+n88|香港|Hong Kong - 聖誕火雞大餐與自助餐|🦃|聖誕火雞大餐與自助餐（Buffet）。受英國殖民歷史影響，香港保留了聖誕節與節禮日（Boxing Day）公眾假期，飯店聖誕自助餐、火雞與聖誕布丁是市民慶祝首選。
+n89|澳門|Macau - 葡式燒火雞、馬介休與木糠布丁|🐟|葡式燒火雞、馬介休（鱈魚）與木糠布丁。承襲葡萄牙天主教傳統，澳門天主教徒在平安夜子夜彌撒後會吃葡式水煮鱈魚與烤火雞。
+n90|菲律賓|Philippines - 烤乳豬、聖誕火腿與紫米竹筒飯|🐖|烤乳豬（Lechón）、聖誕火腿（Jamón）與紫米竹筒飯（Puto Bumbóng）。菲律賓擁有全球最長的聖誕季（9 月開始），天主教徒參加完黎明彌撒（Simbang Gabi）後，會在教堂外吃用紫糯米蒸熟、撒上椰絲與黑糖的 Puto Bumbóng。
+n91|印度|India - 果阿聖誕甜點拼盤與香料果乾蛋糕|🍬|果阿邦聖誕甜點拼盤（Kuswar）與香料果乾蛋糕。在曾為葡萄牙殖民地的果阿邦（Goa）與喀拉拉邦，基督徒家庭會製作包含玫瑰餅乾（Rose Cookies）、牛奶太妃糖（Milk Cream）在內的傳統甜點禮盒贈送鄰居。
+n92|斯里蘭卡|Sri Lanka - 聖誕水果蛋糕與牛奶飯|🍰|聖誕水果蛋糕（Sri Lankan Christmas Cake）與牛奶飯（Kiribath）。受葡萄牙與荷蘭殖民影響，斯里蘭卡聖誕蛋糕加入腰果、粗粒小麥粉、蜜餞瓜與當地肉桂，風味極其濃郁。
+n93|新加坡|Singapore - 娘惹風味烤火雞與樹幹蛋糕|🦃|聖誕烤火雞（融合娘惹風味）與樹幹蛋糕。多元文化的新加坡在聖誕節除了傳統英式火雞，飯店與烘焙坊常推出「仁當（Rendang）烤火雞」或「斑蘭樹幹蛋糕」等南洋創意料理。
+n94|馬來西亞|Malaysia - 葡式魔鬼咖哩與烤火雞|🌶️|葡式魔鬼咖哩（Devil's Curry）與烤火雞。馬六甲的歐亞混血後裔（Kristang）在聖誕節與節禮日會用聖誕大餐剩下的烤火雞或豬肉，加入芥末籽、醋和辣椒燉煮成酸辣開胃的魔鬼咖哩。
+n95|印尼|Indonesia - 椰奶燉牛肉與千層蛋糕|🍛|椰奶燉牛肉（Rendang）與千層蛋糕（Kue Lapis Legit）。在北蘇拉威西與巴布亞等基督徒佔多數的地區，聖誕節會烹煮隆重的香料燉肉與荷蘭時期流傳下來的印尼千層香料蛋糕。
+n96|越南|Vietnam - 法式樹幹蛋糕與烤雞|🪵|法式樹幹蛋糕（Bánh khúc cây）與烤雞。受法國殖民歷史與天主教文化影響，胡志明市與河內的烘焙坊在聖誕節會擺滿法式樹幹蛋糕，教堂周邊則熱鬧販售烤雞與街頭小吃。
+n97|東帝汶|Timor-Leste - 烤乳豬與玉米豆子飯|🐖|烤乳豬（Bibi / Fahi）與玉米豆子飯（Batar Da'an）。作為亞洲天主教徒比例最高的國家之一，東帝汶家庭在聖誕節會宰殺豬隻烤製，全村共享豐盛的節慶大餐。
+n98|黎巴嫩|Lebanon - 蜜糖酥球與香料布丁|🍮|蜜糖酥球（Awamat）與香料布丁（Meghli）。黎巴嫩基督徒在聖誕節會煮製加入肉桂、八角與葛縷子的米布丁 Meghli（傳統上也用來慶祝新生兒誕生，在聖誕節象徵聖嬰耶穌降生）。
+n99|敘利亞|Syria - 米布丁與開心果餅乾|🥠|米布丁（Meghli）與開心果餅乾（Mamoul）。大馬士革與阿勒頗的基督徒社群在聖誕節會互相贈送壓有精緻花紋、包著棗泥或開心果的酥餅。
+n100|約旦|Jordan - 羊肉優格飯與肉桂米布丁|🍚|羊肉優格飯（Mansaf）與肉桂米布丁。約旦基督徒在聖誕節會準備國菜 Mansaf（用發酵乾優格醬汁燉煮羊肉鋪在米飯上），展現阿拉伯人的最高待客之道。
+n101|澳洲|Australia - 海灘烤肉、鮮蝦冷盤與巴甫洛娃蛋糕|🦐|海灘烤肉（BBQ）、鮮蝦冷盤與巴甫洛娃蛋糕（Pavlova）。12 月正值澳洲酷暑，人們放棄厚重的熱烤肉，改在海灘或後院烤海鮮與牛排，甜點則吃外脆內軟的蛋白霜水果蛋糕，清涼消暑。
+n102|紐西蘭|New Zealand - 毛利地窯烤肉與巴甫洛娃蛋糕|🥧|毛利地窯烤肉（Hāngī）與巴甫洛娃蛋糕。除了英式聖誕布丁與蛋白霜蛋糕，紐西蘭家庭常利用傳統毛利地熱坑蒸熟羊肉、豬肉與地瓜，充滿泥土與煙燻香氣。
+n103|斐濟|Fiji - 地窯烤全豬與椰奶生魚沙拉|🥥|地窯烤全豬（Lovo）與椰奶生魚沙拉（Kokoda）。斐濟人會在地下挖坑燒熱石頭，放入用香蕉葉包裹的豬肉、魚和芋頭悶烤，搭配南太平洋清爽的椰奶檸檬醃生魚慶祝。
+n104|薩摩亞|Samoa - 地下石烤豬與芋頭椰奶|🍠|地下石烤豬（Umu）與芋頭椰奶（Palusami）。聖誕節是薩摩亞最重要的家庭團聚日，家族成員共同準備傳統 Umu 地烤大餐，並享用烤麵包果。
+n105|南非|South Africa - 烤火雞、釉面火腿與焦糖布丁|🍮|烤火雞、釉面火腿與焦糖布丁（Malva Pudding）。雖然南非 12 月也是夏天，但受英國與荷蘭（波爾人）傳統影響，家庭仍會準備烤肉大餐，搭配源自荷蘭殖民時期的溫熱杏桃果醬海綿布丁。
+n106|衣索比亞|Ethiopia - 辣味燉雞與英吉拉|🍲|辣味燉雞（Doro Wat）與英吉拉（Injera）。衣索比亞東正教在 1 月 7 日慶祝聖誕（Genna），經過 43 天全素齋戒後，人們用發酵酸薄餅搭配慢燉的辛辣雞肉與水煮蛋開齋。
+n107|奈及利亞|Nigeria - 西非茄汁燉飯與烤山羊肉|🍅|西非茄汁燉飯（Jollof Rice）與烤山羊肉。聖誕節是奈及利亞人返鄉團聚的時刻，家家戶戶會用柴火煮出帶有煙燻香氣的番茄香料飯，搭配烤雞與油炸大蕉。
+n108|迦納|Ghana - 秋葵濃湯配木薯糰與西非燉飯|🥣|秋葵濃湯配木薯糰（Fufu）與西非燉飯。聖誕期間迦納家庭會宰殺雞隻或山羊，烹煮濃郁的棕櫚果湯或花生湯，搭配搗製的木薯與大蕉糰食用。
+n109|肯亞|Kenya - 炭烤山羊肉與薄餅|🍖|炭烤山羊肉（Nyama Choma）與薄餅（Chapati）。在肯亞，日常主食是玉米糊（Ugali），只有在聖誕節等重大節慶才會特別製作費工的印度式油煎薄餅 Chapati 與炭烤山羊肉。
+n110|埃及|Egypt - 大蒜醋汁羊肉飯與糖粉酥餅|🍪|大蒜醋汁羊肉飯（Fattah）與糖粉酥餅（Kahk）。埃及科普特東正教在 1 月 7 日過聖誕，經過 43 天齋戒後，教堂子夜彌撒結束便會享用鋪滿烤麵包脆片、白飯、羊肉與大蒜醋汁的傳統大餐。`.split("\n").map(l=>{const a=l.split("|");return{id:a[0],country:a[1],title:a[2],emoji:a[3],desc:a.slice(4).join("|"),img:""};});
+if(!localStorage.getItem(KEY+"-seed3")){
+  posts=posts.filter(p=>!(p.id==="s1"&&p.title==="Japan - 肯德基炸雞"));
+  NEW2.forEach(n=>{if(!posts.some(p=>p.id===n.id))posts.push(n);});
+  try{localStorage.setItem(KEY+"-seed3","1");}catch(e){}
   save();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(posts));}catch(e){alert("儲存空間不足，圖片可能太大，建議改用圖片網址。");}}
@@ -254,6 +348,67 @@ $("save").onclick=()=>{
 };
 render();
 
+/* ---------- 備份：匯出／匯入 ---------- */
+(function(){
+  const btn=document.createElement("button");
+  btn.title="匯出／匯入備份";btn.textContent="💾";
+  btn.className="absolute bottom-40 right-6 z-[1000] w-11 h-11 rounded-full bg-white/95 shadow-lg text-xl flex items-center justify-center hover:bg-sky-50";
+  btn.style.position="absolute";
+  const panel=document.createElement("div");
+  panel.className="hidden absolute bottom-40 right-20 z-[1000] w-72 max-w-[calc(100vw-6.5rem)] bg-white rounded-2xl shadow-xl p-4 space-y-2 text-sm text-slate-700";
+  panel.style.position="absolute";
+  panel.innerHTML=`<div class="font-semibold text-slate-800">備份與搬家</div>
+    <p class="text-xs text-slate-400">貼文只存在這個瀏覽器，換瀏覽器或裝置前請先匯出。</p>
+    <button id="bkExp" class="w-full text-left rounded-xl border border-slate-200 px-3 py-2 hover:bg-slate-50">⬇️ 匯出備份檔 (.json)</button>
+    <button id="bkCopy" class="w-full text-left rounded-xl border border-slate-200 px-3 py-2 hover:bg-slate-50">📋 複製備份文字</button>
+    <label class="block w-full rounded-xl border border-slate-200 px-3 py-2 hover:bg-slate-50 cursor-pointer">⬆️ 匯入備份檔<input id="bkFile" type="file" accept=".json,application/json" class="hidden"></label>
+    <button id="bkPasteToggle" class="w-full text-left rounded-xl border border-slate-200 px-3 py-2 hover:bg-slate-50">📝 貼上備份文字匯入</button>
+    <div id="bkPasteBox" class="hidden space-y-2"><textarea id="bkText" rows="4" class="w-full rounded-xl border border-slate-200 p-2 text-xs" placeholder="把備份文字貼在這裡"></textarea><button id="bkGo" class="w-full rounded-xl bg-red-500 text-white py-2">匯入</button></div>
+    <label class="flex items-center gap-2 text-xs text-slate-500"><input id="bkRep" type="checkbox"> 匯入時取代現有貼文（預設為合併）</label>
+    <div id="bkMsg" class="text-xs text-slate-500 min-h-[1rem]"></div>`;
+  document.body.append(panel,btn);
+  const q=id=>panel.querySelector("#"+id);
+  const say=t=>{q("bkMsg").textContent=t;};
+  const payload=()=>JSON.stringify({app:"xmas-food-map",version:1,exported:new Date().toISOString(),posts},null,1);
+  btn.onclick=()=>panel.classList.toggle("hidden");
+
+  q("bkExp").onclick=()=>{
+    try{
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([payload()],{type:"application/json"}));
+      a.download="christmas-food-map-backup-"+new Date().toISOString().slice(0,10)+".json";
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+      say("✅ 已匯出 "+posts.length+" 篇。若沒有下載，請改用「複製備份文字」。");
+    }catch(e){say("❌ 無法下載，請改用「複製備份文字」。");}
+  };
+  q("bkCopy").onclick=async()=>{
+    const t=payload();
+    try{await navigator.clipboard.writeText(t);say("✅ 已複製 "+posts.length+" 篇，可貼到記事本或訊息中保存。");}
+    catch(e){q("bkPasteBox").classList.remove("hidden");const ta=q("bkText");ta.value=t;ta.focus();ta.select();say("請長按文字框「全選」並複製。");}
+  };
+  q("bkPasteToggle").onclick=()=>q("bkPasteBox").classList.toggle("hidden");
+
+  function importText(txt){
+    let data;try{data=JSON.parse(txt);}catch(e){return say("❌ 不是有效的備份內容。");}
+    const arr=Array.isArray(data)?data:data&&data.posts;
+    if(!Array.isArray(arr))return say("❌ 找不到貼文資料。");
+    const ok=arr.filter(p=>p&&typeof p.title==="string"&&cinfo(p.country)).map((p,i)=>({id:String(p.id||"p"+Date.now()+i),country:p.country,title:p.title,desc:String(p.desc||""),img:typeof p.img==="string"?p.img:"",emoji:p.emoji||"🎄"}));
+    if(!ok.length)return say("❌ 沒有可匯入的貼文。");
+    if(q("bkRep").checked){
+      if(!confirm("確定要用備份取代目前所有貼文嗎？"))return;
+      posts=ok;
+    }else{
+      const m=new Map(posts.map(p=>[p.id,p]));ok.forEach(p=>m.set(p.id,p));posts=[...m.values()];
+    }
+    save();render();say("✅ 已匯入 "+ok.length+" 篇，目前共 "+posts.length+" 篇。");
+  }
+  q("bkFile").addEventListener("change",e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();r.onload=()=>importText(String(r.result));r.onerror=()=>say("❌ 讀取檔案失敗。");r.readAsText(f);e.target.value="";
+  });
+  q("bkGo").onclick=()=>importText(q("bkText").value.trim());
+})();
+
 /* ---------- 聖誕氛圍：下雪 + 聖誕老人 ---------- */
 (function(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -379,6 +534,72 @@ render();
   const paint=()=>{b.textContent="❄️";b.style.opacity=on?"1":".45";};
   b.onclick=()=>{on=!on;try{localStorage.setItem("xmas-fx",on?"on":"off");}catch(e){}paint();if(!on)fx.innerHTML="";};
   paint();document.body.appendChild(b);
+})();
+
+/* ---------- 備份 / 匯入 ---------- */
+(function(){
+  const bk=document.createElement("div");
+  bk.className="hidden fixed inset-0 z-[2100] bg-black/50 backdrop-blur-sm items-center justify-center p-3";
+  const btn="rounded-xl border border-slate-200 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50";
+  bk.innerHTML=`<div class="bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto p-5 space-y-3">
+    <div class="flex justify-between items-center"><h2 class="text-lg font-bold text-slate-800">備份與匯入</h2><button id="bkX" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 text-xl">✕</button></div>
+    <p class="text-xs text-slate-500 leading-relaxed">貼文只存在目前這個瀏覽器裡。要換瀏覽器或手機時，先在這裡匯出備份，再到另一邊匯入，貼文與圖片都會一起帶走。</p>
+    <div class="grid grid-cols-2 gap-2"><button id="bkDl" class="${btn}">⬇️ 下載備份檔</button><button id="bkCp" class="${btn}">📋 複製備份文字</button></div>
+    <label class="flex items-center justify-center gap-2 border-2 border-dashed border-slate-300 hover:border-red-300 rounded-xl py-3 text-sm text-slate-500 cursor-pointer">📂 選擇備份檔<input id="bkFile" type="file" accept=".json,application/json,text/plain" class="hidden"></label>
+    <textarea id="bkText" rows="4" placeholder="或把備份文字貼在這裡…" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-red-300 resize-none"></textarea>
+    <div class="grid grid-cols-2 gap-2"><button id="bkMerge" class="rounded-xl bg-red-500 hover:bg-red-600 text-white text-sm font-semibold py-2.5">匯入並合併</button><button id="bkReplace" class="${btn}">匯入並取代全部</button></div>
+    <p class="text-xs text-slate-400 leading-relaxed">合併：保留目前貼文，相同編號的以備份為準。取代全部：目前貼文會被備份內容完全取代（換到新瀏覽器時建議用這個）。</p>
+    <p id="bkMsg" class="text-sm text-slate-700 min-h-[1.25rem]"></p></div>`;
+  document.body.appendChild(bk);
+  const q=id=>bk.querySelector("#"+id),msg=t=>q("bkMsg").textContent=t;
+  const open=()=>{bk.classList.remove("hidden");bk.classList.add("flex");msg("");};
+  const close=()=>{bk.classList.add("hidden");bk.classList.remove("flex");};
+  q("bkX").onclick=close;bk.addEventListener("mousedown",e=>{if(e.target===bk)close();});
+  const data=()=>JSON.stringify({app:"christmas-food-map",version:1,exported:new Date().toISOString(),posts},null,1);
+  q("bkDl").onclick=()=>{
+    try{
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([data()],{type:"application/json"}));
+      a.download="christmas-food-map-backup-"+new Date().toISOString().slice(0,10)+".json";
+      document.body.appendChild(a);a.click();a.remove();
+      msg("已匯出 "+posts.length+" 篇貼文。若沒有跳出下載，請改用「複製備份文字」。");
+    }catch(e){msg("這個環境無法下載，請改用「複製備份文字」。");}
+  };
+  q("bkCp").onclick=async()=>{
+    const t=data(),ta=q("bkText");
+    try{await navigator.clipboard.writeText(t);msg("已複製 "+posts.length+" 篇貼文的備份文字，到另一個瀏覽器貼上即可。");}
+    catch(e){ta.value=t;ta.select();msg("請手動全選上方文字並複製。");}
+  };
+  q("bkFile").addEventListener("change",e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{q("bkText").value=r.result;msg("已讀取檔案，請選擇「匯入並合併」或「匯入並取代全部」。");};
+    r.readAsText(f);e.target.value="";
+  });
+  function doImport(mode){
+    let d;
+    try{d=JSON.parse(q("bkText").value.trim());}catch(e){msg("讀不懂這份內容，請確認是完整的備份檔或備份文字。");return;}
+    const list=(Array.isArray(d)?d:d&&d.posts);
+    if(!Array.isArray(list)){msg("找不到貼文資料。");return;}
+    const ok=list.filter(p=>p&&typeof p.id==="string"&&typeof p.title==="string"&&cinfo(p.country)).map(p=>({id:p.id,country:p.country,title:p.title,desc:String(p.desc||""),img:typeof p.img==="string"?p.img:"",emoji:p.emoji||"🎄"}));
+    const skipped=list.length-ok.length;
+    if(!ok.length){msg("沒有可匯入的貼文。");return;}
+    if(mode==="replace"){
+      if(!confirm("目前的 "+posts.length+" 篇貼文會被備份中的 "+ok.length+" 篇取代，確定嗎？"))return;
+      posts=ok;
+    }else{
+      const map=new Map(posts.map(p=>[p.id,p]));ok.forEach(p=>map.set(p.id,p));posts=[...map.values()];
+    }
+    save();map.closePopup();render();
+    msg("匯入完成，目前共 "+posts.length+" 篇貼文"+(skipped?"（略過 "+skipped+" 筆無法辨識的資料）":"")+"。");
+  }
+  q("bkMerge").onclick=()=>doImport("merge");
+  q("bkReplace").onclick=()=>doImport("replace");
+  const b=document.createElement("button");
+  b.title="備份與匯入";b.textContent="💾";
+  b.className="fixed right-6 z-[1000] w-11 h-11 rounded-full bg-white/95 shadow-lg text-xl flex items-center justify-center hover:bg-sky-50";
+  b.style.bottom="calc(7rem + 52px)";
+  b.onclick=open;document.body.appendChild(b);
 })();
 </script>
 </body>
