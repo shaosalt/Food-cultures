@@ -103,7 +103,9 @@ const cinfo=n=>COUNTRIES.find(c=>c[0]===n);
 
 const map=L.map("map",{zoomControl:false,minZoom:2,worldCopyJump:true,maxBounds:[[-85,-360],[85,360]]}).setView([25,15],2);
 L.control.zoom({position:"topright"}).addTo(map);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:18,attribution:"© OpenStreetMap © CARTO"}).addTo(map);
+const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
+const esri=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Tiles © Esri"});
+L.control.layers({"OpenStreetMap":osm,"Esri 街道圖":esri},null,{position:"topright",collapsed:true}).addTo(map);
 const layer=L.layerGroup().addTo(map);
 const markers={};
 
