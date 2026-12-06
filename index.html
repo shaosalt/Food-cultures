@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聖誕節各國特殊的飲食文化</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+#map{position:absolute;inset:0;z-index:0;background:#dbe9f4}
+.pin{font-size:34px;line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35));transform-origin:bottom center;transition:transform .15s}
+.pin:hover{transform:scale(1.2)}
+.leaflet-popup-content-wrapper{border-radius:18px;padding:0;overflow:hidden}
+.leaflet-popup-content{margin:0;width:280px!important}
+.leaflet-popup-close-button{z-index:5;background:rgba(255,255,255,.9);border-radius:999px;width:26px!important;height:26px!important;margin:8px 8px 0 0;line-height:24px!important}
+.scroll-thin::-webkit-scrollbar{width:6px}.scroll-thin::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9px}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<!-- 標題 -->
+<div class="absolute top-4 left-4 z-[1000] bg-white/95 backdrop-blur rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3 max-w-[calc(100%-5rem)]">
+  <div class="w-11 h-11 rounded-xl bg-red-500 text-white flex items-center justify-center text-2xl shrink-0">🍴</div>
+  <div class="min-w-0">
+    <h1 class="font-bold text-slate-800 text-base sm:text-lg leading-tight">聖誕節各國特殊的飲食文化</h1>
+    <p class="text-xs text-slate-500">探索世界各地</p>
+  </div>
+</div>
+
+<!-- 左下卡片列表 -->
+<div class="absolute bottom-4 left-4 z-[1000] w-64 sm:w-72 bg-white/95 backdrop-blur rounded-2xl shadow-lg overflow-hidden">
+  <div class="px-4 py-2.5 border-b border-slate-100 flex justify-between items-center">
+    <span class="text-sm font-semibold text-slate-700">📌 已發布貼文</span>
+    <span id="count" class="text-xs text-slate-400"></span>
+  </div>
+  <div id="list" class="max-h-48 sm:max-h-64 overflow-y-auto scroll-thin p-2 space-y-2"></div>
+</div>
+
+<!-- 新增按鈕 -->
+<button id="fab" title="新增貼文" class="absolute bottom-6 right-5 z-[1000] w-16 h-16 rounded-full bg-red-500 hover:bg-red-600 active:scale-95 text-white text-4xl font-light shadow-xl transition flex items-center justify-center pb-1">+</button>
+
+<!-- 編輯視窗 -->
+<div id="modal" class="hidden fixed inset-0 z-[2000] bg-black/50 backdrop-blur-sm items-center justify-center p-3">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto scroll-thin">
+    <div class="px-6 pt-5 pb-3 flex justify-between items-center sticky top-0 bg-white z-10">
+      <h2 id="mTitle" class="text-lg font-bold text-slate-800">新增貼文</h2>
+      <button id="mClose" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 text-xl">✕</button>
+    </div>
+    <div class="px-6 pb-6 space-y-4">
+      <div class="relative">
+        <label class="block text-sm font-medium text-slate-600 mb-1">指定國家</label>
+        <input id="country" autocomplete="off" placeholder="搜尋或輸入國家名稱，例如：日本" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-300">
+        <div id="dd" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg max-h-48 overflow-y-auto z-20 scroll-thin"></div>
+        <p id="cHint" class="text-xs text-slate-400 mt-1">請從清單中選擇國家，貼文會釘在該國位置。</p>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-600 mb-1">貼文標題</label>
+        <input id="title" placeholder="例如：Japan - 肯德基炸雞" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-300">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-600 mb-1">文化介紹</label>
+        <textarea id="desc" rows="5" placeholder="寫下這個國家的聖誕飲食文化…" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-red-300 resize-none"></textarea>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-600 mb-1">插入圖片</label>
+        <div id="imgInputs" class="space-y-2">
+          <label class="flex items-center justify-center gap-2 border-2 border-dashed border-slate-300 hover:border-red-300 rounded-xl py-3 text-sm text-slate-500 cursor-pointer">
+            📷 上傳圖片檔案<input id="file" type="file" accept="image/*" class="hidden">
+          </label>
+          <input id="url" placeholder="或貼上圖片網址 https://…" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-300">
+        </div>
+        <div id="prevBox" class="hidden relative mt-2">
+          <img id="prev" class="w-full max-h-52 object-cover rounded-xl" alt="預覽">
+          <button id="rmImg" class="absolute top-2 right-2 bg-black/60 hover:bg-black/80 text-white text-xs rounded-full px-3 py-1">刪除重選</button>
+        </div>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button id="cancel" class="flex-1 rounded-xl border border-slate-200 py-2.5 text-slate-600 hover:bg-slate-50">取消</button>
+        <button id="save" class="flex-1 rounded-xl bg-red-500 hover:bg-red-600 text-white font-semibold py-2.5">發布</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const COUNTRIES=[["日本","Japan",36.2,138.25],["英國","United Kingdom",54.0,-2.5],["德國","Germany",51.2,10.4],["法國","France",46.6,2.4],["義大利","Italy",42.8,12.5],["西班牙","Spain",40.2,-3.7],["葡萄牙","Portugal",39.6,-8.0],["荷蘭","Netherlands",52.2,5.3],["比利時","Belgium",50.6,4.6],["瑞士","Switzerland",46.8,8.2],["奧地利","Austria",47.6,14.1],["瑞典","Sweden",62.0,15.0],["挪威","Norway",61.0,9.0],["丹麥","Denmark",56.0,9.5],["芬蘭","Finland",64.0,26.0],["冰島","Iceland",64.9,-18.5],["愛爾蘭","Ireland",53.2,-8.2],["波蘭","Poland",52.0,19.4],["捷克","Czechia",49.8,15.5],["匈牙利","Hungary",47.2,19.4],["希臘","Greece",39.0,22.0],["烏克蘭","Ukraine",49.0,31.4],["俄羅斯","Russia",58.0,50.0],["立陶宛","Lithuania",55.3,23.9],["克羅埃西亞","Croatia",45.1,15.2],["羅馬尼亞","Romania",45.9,25.0],["美國","United States",39.8,-98.6],["加拿大","Canada",56.1,-106.3],["墨西哥","Mexico",23.6,-102.5],["瓜地馬拉","Guatemala",15.5,-90.3],["哥倫比亞","Colombia",4.6,-74.1],["委內瑞拉","Venezuela",7.0,-66.0],["秘魯","Peru",-9.2,-75.0],["智利","Chile",-33.5,-70.7],["阿根廷","Argentina",-34.6,-64.0],["巴西","Brazil",-10.8,-52.9],["菲律賓","Philippines",12.9,122.8],["台灣","Taiwan",23.7,121.0],["中國","China",35.0,103.8],["南韓","South Korea",36.5,127.9],["泰國","Thailand",15.9,100.9],["越南","Vietnam",14.1,108.3],["印尼","Indonesia",-2.5,118.0],["印度","India",21.0,78.0],["澳洲","Australia",-25.3,134.0],["紐西蘭","New Zealand",-41.0,172.5],["南非","South Africa",-29.0,24.0],["埃及","Egypt",26.8,30.8],["衣索比亞","Ethiopia",9.1,40.5],["迦納","Ghana",7.9,-1.0],["奈及利亞","Nigeria",9.1,8.7],["肯亞","Kenya",0.0,37.9],["土耳其","Turkey",39.0,35.2],["黎巴嫩","Lebanon",33.9,35.9],["以色列","Israel",31.0,34.9],["馬爾他","Malta",35.9,14.4],["牙買加","Jamaica",18.1,-77.3],["古巴","Cuba",21.5,-79.5],["敘利亞","Syria",35.0,38.5]];
+const KEY="xmas-food-map-v1";
+const SAMPLES=[
+ {id:"s1",country:"日本",title:"Japan - 肯德基炸雞",emoji:"🍗",desc:"1974 年肯德基推出「聖誕節要吃肯德基」(クリスマスにはケンタッキー) 行銷活動後，炸雞便成為日本聖誕大餐。許多家庭會提前數週預訂聖誕全家桶，平安夜的門市大排長龍，搭配草莓鮮奶油蛋糕一起享用。",img:""},
+ {id:"s2",country:"英國",title:"UK - 聖誕布丁",emoji:"🍮",desc:"聖誕布丁是以乾果、香料與白蘭地蒸製的深色糕點，通常在聖誕節前幾週就會準備好。端上桌時淋上白蘭地並點火，象徵好運；傳統上布丁裡還會藏入一枚銀幣，吃到的人來年會有好運。",img:""},
+ {id:"s3",country:"德國",title:"Germany - 史多倫與薑餅",emoji:"🥖",desc:"史多倫 (Stollen) 是撒滿糖粉的德國聖誕麵包，內含果乾、堅果與杏仁膏，形狀象徵包著襁褓的嬰兒耶穌。聖誕市集裡還能喝到熱紅酒 (Glühwein)，吃到各式薑餅。",img:""}
+];
+let posts;
+try{posts=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+if(!Array.isArray(posts)){posts=SAMPLES;save();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(posts));}catch(e){alert("儲存空間不足，圖片可能太大，建議改用圖片網址。");}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cinfo=n=>COUNTRIES.find(c=>c[0]===n);
+
+const map=L.map("map",{zoomControl:false,minZoom:2,worldCopyJump:true,maxBounds:[[-85,-360],[85,360]]}).setView([25,15],2);
+L.control.zoom({position:"topright"}).addTo(map);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:18,attribution:"© OpenStreetMap © CARTO"}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+const markers={};
+
+function position(p){
+  const c=cinfo(p.country); if(!c) return null;
+  const n=posts.filter(x=>x.country===p.country).findIndex(x=>x.id===p.id);
+  return [c[2]+(n>0?0.6*n:0),c[3]+(n>0?0.8*n:0)];
+}
+function popupHtml(p){
+  const c=cinfo(p.country);
+  const img=p.img?`<img src="${esc(p.img)}" class="w-full h-36 object-cover" onerror="this.style.display='none'">`:`<div class="w-full h-24 bg-gradient-to-br from-red-100 to-green-100 flex items-center justify-center text-5xl">${esc(p.emoji||"🎄")}</div>`;
+  return `<div>${img}<div class="p-4">
+    <span class="inline-block text-xs bg-red-50 text-red-600 rounded-full px-2.5 py-0.5 mb-2">📍 ${esc(p.country)}${c?" · "+esc(c[1]):""}</span>
+    <h3 class="font-bold text-slate-800 text-base mb-1.5">${esc(p.title)}</h3>
+    <p class="text-sm text-slate-600 whitespace-pre-line max-h-40 overflow-y-auto scroll-thin leading-relaxed">${esc(p.desc)}</p>
+    <div class="flex gap-2 mt-3">
+      <button data-act="edit" data-id="${p.id}" class="flex-1 text-sm rounded-lg border border-slate-200 py-1.5 hover:bg-slate-50">✏️ 編輯</button>
+      <button data-act="del" data-id="${p.id}" class="flex-1 text-sm rounded-lg border border-red-200 text-red-600 py-1.5 hover:bg-red-50">🗑 刪除</button>
+    </div></div></div>`;
+}
+function render(){
+  layer.clearLayers();for(const k in markers)delete markers[k];
+  posts.forEach(p=>{
+    const pos=position(p);if(!pos)return;
+    const m=L.marker(pos,{icon:L.divIcon({className:"",html:'<div class="pin">📍</div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-32]})});
+    m.bindPopup(popupHtml(p),{maxWidth:300,autoPanPadding:[30,80]});
+    m.addTo(layer);markers[p.id]=m;
+  });
+  $("count").textContent=posts.length+" 篇";
+  $("list").innerHTML=posts.length?posts.map(p=>`<button data-fly="${p.id}" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-red-50 text-left transition">
+    ${p.img?`<img src="${esc(p.img)}" class="w-12 h-12 rounded-lg object-cover shrink-0" onerror="this.outerHTML='<div class=&quot;w-12 h-12 rounded-lg bg-slate-100 shrink-0&quot;></div>'">`:`<div class="w-12 h-12 rounded-lg bg-gradient-to-br from-red-100 to-green-100 flex items-center justify-center text-2xl shrink-0">${esc(p.emoji||"🎄")}</div>`}
+    <div class="min-w-0"><div class="text-sm font-medium text-slate-800 truncate">${esc(p.title)}</div><div class="text-xs text-slate-400">${esc(p.country)}</div></div></button>`).join(""):`<p class="text-sm text-slate-400 text-center py-4">還沒有貼文，點右下角 + 新增吧！</p>`;
+}
+function fly(id){
+  const m=markers[id];if(!m)return;
+  map.flyTo(m.getLatLng(),5,{duration:1.4});
+  map.once("moveend",()=>m.openPopup());
+}
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-fly]");if(b)fly(b.dataset.fly);});
+map.on("popupopen",e=>{
+  e.popup.getElement().querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
+    const p=posts.find(x=>x.id===b.dataset.id);if(!p)return;
+    if(b.dataset.act==="edit"){map.closePopup();openModal(p);}
+    else if(confirm("確定要刪除這篇貼文嗎？")){posts=posts.filter(x=>x.id!==p.id);save();map.closePopup();render();}
+  });
+});
+
+/* ---------- 編輯視窗 ---------- */
+let editing=null,chosen=null,imgData="";
+function openModal(p){
+  editing=p||null;chosen=p?p.country:null;imgData=p?p.img||"":"";
+  $("mTitle").textContent=p?"編輯貼文":"新增貼文";
+  $("country").value=p?p.country:"";$("title").value=p?p.title:"";$("desc").value=p?p.desc:"";
+  $("url").value=imgData.startsWith("http")?imgData:"";$("file").value="";
+  setPreview();$("dd").classList.add("hidden");
+  $("modal").classList.remove("hidden");$("modal").classList.add("flex");
+}
+function closeModal(){$("modal").classList.add("hidden");$("modal").classList.remove("flex");}
+function setPreview(){
+  $("prevBox").classList.toggle("hidden",!imgData);$("imgInputs").classList.toggle("hidden",!!imgData);
+  if(imgData)$("prev").src=imgData;
+}
+$("fab").onclick=()=>openModal();
+$("mClose").onclick=$("cancel").onclick=closeModal;
+$("modal").addEventListener("mousedown",e=>{if(e.target===$("modal"))closeModal();});
+
+function showDD(){
+  const q=$("country").value.trim().toLowerCase();
+  const r=COUNTRIES.filter(c=>!q||c[0].includes(q)||c[1].toLowerCase().includes(q));
+  $("dd").innerHTML=r.length?r.map(c=>`<div data-c="${c[0]}" class="px-3 py-2 text-sm hover:bg-red-50 cursor-pointer flex justify-between"><span>${c[0]}</span><span class="text-slate-400">${c[1]}</span></div>`).join(""):'<div class="px-3 py-2 text-sm text-slate-400">找不到符合的國家</div>';
+  $("dd").classList.remove("hidden");
+}
+$("country").addEventListener("input",()=>{chosen=null;showDD();});
+$("country").addEventListener("focus",showDD);
+$("dd").addEventListener("mousedown",e=>{
+  const d=e.target.closest("[data-c]");if(!d)return;e.preventDefault();
+  chosen=d.dataset.c;$("country").value=chosen;$("dd").classList.add("hidden");
+  const t=$("title");if(!t.value){t.value=cinfo(chosen)[1].replace("United Kingdom","UK").replace("United States","USA")+" - ";}
+});
+$("country").addEventListener("blur",()=>setTimeout(()=>$("dd").classList.add("hidden"),150));
+
+$("file").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{ // 壓縮以節省 localStorage 空間
+    const im=new Image();
+    im.onload=()=>{
+      const s=Math.min(1,900/Math.max(im.width,im.height));
+      const cv=document.createElement("canvas");cv.width=im.width*s;cv.height=im.height*s;
+      cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+      imgData=cv.toDataURL("image/jpeg",0.8);setPreview();
+    };
+    im.onerror=()=>{imgData=r.result;setPreview();};
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);
+});
+$("url").addEventListener("change",e=>{const v=e.target.value.trim();if(/^https?:\/\//i.test(v)){imgData=v;setPreview();}});
+$("rmImg").onclick=()=>{imgData="";$("file").value="";$("url").value="";setPreview();};
+
+$("save").onclick=()=>{
+  const typed=$("country").value.trim();
+  if(!chosen){const m=COUNTRIES.find(c=>c[0]===typed||c[1].toLowerCase()===typed.toLowerCase());if(m)chosen=m[0];}
+  if(!chosen){alert("請從清單中選擇一個國家。");return;}
+  const title=$("title").value.trim(),desc=$("desc").value.trim();
+  if(!title){alert("請輸入貼文標題。");return;}
+  const urlV=$("url").value.trim();
+  if(!imgData&&/^https?:\/\//i.test(urlV))imgData=urlV;
+  let id;
+  if(editing){Object.assign(editing,{country:chosen,title,desc,img:imgData});id=editing.id;}
+  else{id="p"+Date.now();posts.push({id,country:chosen,title,desc,img:imgData,emoji:"🎄"});}
+  save();closeModal();render();
+  setTimeout(()=>fly(id),150);
+};
+render();
+</script>
+</body>
+</html>
