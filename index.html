@@ -7,6 +7,7 @@
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
 html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 #map{position:absolute;inset:0;z-index:0;background:#dbe9f4}
@@ -16,6 +17,21 @@ html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Noto Sans TC
 .leaflet-popup-content{margin:0;width:280px!important}
 .leaflet-popup-close-button{z-index:5;background:rgba(255,255,255,.9);border-radius:999px;width:26px!important;height:26px!important;margin:8px 8px 0 0;line-height:24px!important}
 .scroll-thin::-webkit-scrollbar{width:6px}.scroll-thin::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9px}
+
+#vw{position:fixed;inset:0;z-index:2200;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(15,23,42,.5);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#vw.on{display:flex}
+#vw .box{position:relative;width:100%;max-width:1040px;height:min(92vh,780px);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 25px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14)}
+#vw .stage{position:relative;flex:0 0 42%;background:radial-gradient(circle at 50% 38%,#3b4a63,#0b1220)}
+#vw .vwc{position:absolute;left:0;top:0;right:0;bottom:0}
+#vw .hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11px;letter-spacing:.35em;color:rgba(255,255,255,.5);pointer-events:none}
+#vw .info{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;background:rgba(255,255,255,.95)}
+#vw .body{flex:1;min-height:0;overflow-y:auto;padding:20px 22px}
+#vw .nav{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:12px;border-top:1px solid #f1f5f9}
+#vw .nav button{flex:1;border:1px solid #e2e8f0;border-radius:12px;padding:10px 8px;background:#fff;color:#334155;font-size:14px;font-weight:600;cursor:pointer}
+#vw .nav button.sq{flex:0 0 auto;padding:10px 14px}
+#vw .nav button:hover{background:#f8fafc}
+#vw .x{position:absolute;top:12px;right:12px;z-index:20;width:36px;height:36px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#475569;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer}
+@media(min-width:700px){#vw{padding:24px}#vw .box{flex-direction:row;height:min(82vh,720px)}#vw .stage{flex:0 0 50%}#vw .info{flex:0 0 50%}#vw .body{padding:32px}}
 </style>
 </head>
 <body>
@@ -33,8 +49,8 @@ html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"Noto Sans TC
 <!-- 左下卡片列表 -->
 <div class="absolute bottom-4 left-4 z-[1000] w-64 sm:w-72 bg-white/95 backdrop-blur rounded-2xl shadow-lg overflow-hidden">
   <div class="px-4 py-2.5 border-b border-slate-100 flex justify-between items-center">
-    <span class="text-sm font-semibold text-slate-700">📌 已發布貼文</span>
-    <span id="count" class="text-xs text-slate-400"></span>
+    <span class="text-sm font-semibold text-slate-700">📌 貼文<span id="count" class="ml-1.5 text-xs font-normal text-slate-400"></span></span>
+    <button id="rnd" class="shrink-0 rounded-full bg-red-500 hover:bg-red-600 active:scale-95 text-white text-xs font-semibold px-3 py-1.5 shadow transition">🎲 隨機探索</button>
   </div>
   <div id="list" class="max-h-48 sm:max-h-64 overflow-y-auto scroll-thin p-2 space-y-2"></div>
 </div>
@@ -240,10 +256,16 @@ function position(p){
   const n=posts.filter(x=>x.country===p.country).findIndex(x=>x.id===p.id);
   return [c[2]+(n>0?0.6*n:0),c[3]+(n>0?0.8*n:0)];
 }
+const CONT={};[["歐洲","英國,德國,法國,義大利,西班牙,葡萄牙,荷蘭,比利時,瑞士,奧地利,瑞典,挪威,丹麥,芬蘭,冰島,愛爾蘭,波蘭,捷克,匈牙利,希臘,烏克蘭,俄羅斯,立陶宛,克羅埃西亞,羅馬尼亞,馬爾他,盧森堡,法羅群島,列支敦士登,摩納哥,安道爾,聖馬利諾,梵蒂岡,賽普勒斯,斯洛維尼亞,塞爾維亞,波士尼亞與赫塞哥維納,蒙特內哥羅,北馬其頓,阿爾巴尼亞,保加利亞,摩爾多瓦,斯洛伐克,白俄羅斯,拉脫維亞,愛沙尼亞"],["亞洲","日本,韓國,台灣,中國,泰國,越南,印尼,印度,菲律賓,土耳其,黎巴嫩,以色列,敘利亞,約旦,香港,澳門,斯里蘭卡,新加坡,馬來西亞,東帝汶,哈薩克,喬治亞,亞美尼亞,亞塞拜然"],["美洲","美國,加拿大,墨西哥,瓜地馬拉,哥倫比亞,委內瑞拉,秘魯,智利,阿根廷,巴西,牙買加,古巴,宏都拉斯,薩爾瓦多,尼加拉瓜,哥斯大黎加,巴拿馬,貝里斯,百慕達,波多黎各,多明尼加,海地,千里達及托巴哥,巴貝多,巴哈馬,聖露西亞,格瑞那達,厄瓜多,玻利維亞,巴拉圭,烏拉圭,蓋亞那,蘇利南,格陵蘭"],["大洋洲","澳洲,紐西蘭,斐濟,薩摩亞"],["非洲","南非,埃及,衣索比亞,迦納,奈及利亞,肯亞"]].forEach(g=>g[1].split(",").forEach(n=>CONT[n]=g[0]));
+let cont="全部";
+const visible=()=>cont==="全部"?posts:posts.filter(p=>CONT[p.country]===cont);
 function popupHtml(p){
   const c=cinfo(p.country);
-  const img=p.img?`<img src="${esc(p.img)}" class="w-full h-36 object-cover" onerror="this.style.display='none'">`:`<div class="w-full h-24 bg-gradient-to-br from-red-100 to-green-100 flex items-center justify-center text-5xl">${esc(p.emoji||"🎄")}</div>`;
-  return `<div>${img}<div class="p-4">
+  return `<div><div style="position:relative;height:200px;background:radial-gradient(circle at 50% 35%,#3b4a63,#0f172a)">
+    <div class="c3d" data-id="${p.id}" style="position:absolute;left:0;top:0;right:0;bottom:0"></div>
+    <button type="button" data-zoom="${p.id}" title="放大檢視" style="position:absolute;z-index:20;top:8px;right:40px;height:26px;padding:0 10px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:#334155;font-size:12px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer">⤢ 放大</button>
+    <div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.45);pointer-events:none">DRAG TO FLIP</div></div>
+    <div class="p-4">
     <span class="inline-block text-xs bg-red-50 text-red-600 rounded-full px-2.5 py-0.5 mb-2">📍 ${esc(p.country)}${c?" · "+esc(c[1]):""}</span>
     <h3 class="font-bold text-slate-800 text-base mb-1.5">${esc(p.title)}</h3>
     <p class="text-sm text-slate-600 whitespace-pre-line max-h-40 overflow-y-auto scroll-thin leading-relaxed">${esc(p.desc)}</p>
@@ -254,16 +276,18 @@ function popupHtml(p){
 }
 function render(){
   layer.clearLayers();for(const k in markers)delete markers[k];
-  posts.forEach(p=>{
+  const vis=visible();
+  vis.forEach(p=>{
     const pos=position(p);if(!pos)return;
     const m=L.marker(pos,{icon:L.divIcon({className:"",html:'<div class="pin">📍</div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-32]})});
     m.bindPopup(popupHtml(p),{maxWidth:300,autoPanPadding:[30,80]});
     m.addTo(layer);markers[p.id]=m;
   });
-  $("count").textContent=posts.length+" 篇";
-  $("list").innerHTML=posts.length?posts.map(p=>`<button data-fly="${p.id}" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-red-50 text-left transition">
+  $("count").textContent=vis.length+(cont!=="全部"?" / "+posts.length:"")+" 篇";
+  $("list").innerHTML=vis.length?vis.map(p=>`<button data-fly="${p.id}" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-red-50 text-left transition">
     ${p.img?`<img src="${esc(p.img)}" class="w-12 h-12 rounded-lg object-cover shrink-0" onerror="this.outerHTML='<div class=&quot;w-12 h-12 rounded-lg bg-slate-100 shrink-0&quot;></div>'">`:`<div class="w-12 h-12 rounded-lg bg-gradient-to-br from-red-100 to-green-100 flex items-center justify-center text-2xl shrink-0">${esc(p.emoji||"🎄")}</div>`}
-    <div class="min-w-0"><div class="text-sm font-medium text-slate-800 truncate">${esc(p.title)}</div><div class="text-xs text-slate-400">${esc(p.country)}</div></div></button>`).join(""):`<p class="text-sm text-slate-400 text-center py-4">還沒有貼文，點右下角 + 新增吧！</p>`;
+    <div class="min-w-0"><div class="text-sm font-medium text-slate-800 truncate">${esc(p.title)}</div><div class="text-xs text-slate-400">${esc(p.country)}</div></div></button>`).join(""):`<p class="text-sm text-slate-400 text-center py-4">這個區域還沒有貼文</p>`;
+  if(window.__chips)window.__chips();
 }
 function fly(id){
   const m=markers[id];if(!m)return;
@@ -348,84 +372,27 @@ $("save").onclick=()=>{
 };
 render();
 
-/* ---------- 備份：匯出／匯入 ---------- */
-(function(){
-  const btn=document.createElement("button");
-  btn.title="匯出／匯入備份";btn.textContent="💾";
-  btn.className="absolute bottom-40 right-6 z-[1000] w-11 h-11 rounded-full bg-white/95 shadow-lg text-xl flex items-center justify-center hover:bg-sky-50";
-  btn.style.position="absolute";
-  const panel=document.createElement("div");
-  panel.className="hidden absolute bottom-40 right-20 z-[1000] w-72 max-w-[calc(100vw-6.5rem)] bg-white rounded-2xl shadow-xl p-4 space-y-2 text-sm text-slate-700";
-  panel.style.position="absolute";
-  panel.innerHTML=`<div class="font-semibold text-slate-800">備份與搬家</div>
-    <p class="text-xs text-slate-400">貼文只存在這個瀏覽器，換瀏覽器或裝置前請先匯出。</p>
-    <button id="bkExp" class="w-full text-left rounded-xl border border-slate-200 px-3 py-2 hover:bg-slate-50">⬇️ 匯出備份檔 (.json)</button>
-    <button id="bkCopy" class="w-full text-left rounded-xl border border-slate-200 px-3 py-2 hover:bg-slate-50">📋 複製備份文字</button>
-    <label class="block w-full rounded-xl border border-slate-200 px-3 py-2 hover:bg-slate-50 cursor-pointer">⬆️ 匯入備份檔<input id="bkFile" type="file" accept=".json,application/json" class="hidden"></label>
-    <button id="bkPasteToggle" class="w-full text-left rounded-xl border border-slate-200 px-3 py-2 hover:bg-slate-50">📝 貼上備份文字匯入</button>
-    <div id="bkPasteBox" class="hidden space-y-2"><textarea id="bkText" rows="4" class="w-full rounded-xl border border-slate-200 p-2 text-xs" placeholder="把備份文字貼在這裡"></textarea><button id="bkGo" class="w-full rounded-xl bg-red-500 text-white py-2">匯入</button></div>
-    <label class="flex items-center gap-2 text-xs text-slate-500"><input id="bkRep" type="checkbox"> 匯入時取代現有貼文（預設為合併）</label>
-    <div id="bkMsg" class="text-xs text-slate-500 min-h-[1rem]"></div>`;
-  document.body.append(panel,btn);
-  const q=id=>panel.querySelector("#"+id);
-  const say=t=>{q("bkMsg").textContent=t;};
-  const payload=()=>JSON.stringify({app:"xmas-food-map",version:1,exported:new Date().toISOString(),posts},null,1);
-  btn.onclick=()=>panel.classList.toggle("hidden");
-
-  q("bkExp").onclick=()=>{
-    try{
-      const a=document.createElement("a");
-      a.href=URL.createObjectURL(new Blob([payload()],{type:"application/json"}));
-      a.download="christmas-food-map-backup-"+new Date().toISOString().slice(0,10)+".json";
-      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
-      say("✅ 已匯出 "+posts.length+" 篇。若沒有下載，請改用「複製備份文字」。");
-    }catch(e){say("❌ 無法下載，請改用「複製備份文字」。");}
-  };
-  q("bkCopy").onclick=async()=>{
-    const t=payload();
-    try{await navigator.clipboard.writeText(t);say("✅ 已複製 "+posts.length+" 篇，可貼到記事本或訊息中保存。");}
-    catch(e){q("bkPasteBox").classList.remove("hidden");const ta=q("bkText");ta.value=t;ta.focus();ta.select();say("請長按文字框「全選」並複製。");}
-  };
-  q("bkPasteToggle").onclick=()=>q("bkPasteBox").classList.toggle("hidden");
-
-  function importText(txt){
-    let data;try{data=JSON.parse(txt);}catch(e){return say("❌ 不是有效的備份內容。");}
-    const arr=Array.isArray(data)?data:data&&data.posts;
-    if(!Array.isArray(arr))return say("❌ 找不到貼文資料。");
-    const ok=arr.filter(p=>p&&typeof p.title==="string"&&cinfo(p.country)).map((p,i)=>({id:String(p.id||"p"+Date.now()+i),country:p.country,title:p.title,desc:String(p.desc||""),img:typeof p.img==="string"?p.img:"",emoji:p.emoji||"🎄"}));
-    if(!ok.length)return say("❌ 沒有可匯入的貼文。");
-    if(q("bkRep").checked){
-      if(!confirm("確定要用備份取代目前所有貼文嗎？"))return;
-      posts=ok;
-    }else{
-      const m=new Map(posts.map(p=>[p.id,p]));ok.forEach(p=>m.set(p.id,p));posts=[...m.values()];
-    }
-    save();render();say("✅ 已匯入 "+ok.length+" 篇，目前共 "+posts.length+" 篇。");
-  }
-  q("bkFile").addEventListener("change",e=>{
-    const f=e.target.files[0];if(!f)return;
-    const r=new FileReader();r.onload=()=>importText(String(r.result));r.onerror=()=>say("❌ 讀取檔案失敗。");r.readAsText(f);e.target.value="";
-  });
-  q("bkGo").onclick=()=>importText(q("bkText").value.trim());
-})();
-
 /* ---------- 聖誕氛圍：下雪 + 聖誕老人 ---------- */
 (function(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let on=localStorage.getItem("xmas-fx")!=="off"&&!reduce;
+  // 特效放在地圖自己的圖層：高於圖釘、低於貼文 Popup，聖誕老人不會再蓋住文字
+  const pane=map.createPane("xmasfx");pane.style.zIndex=650;pane.style.pointerEvents="none";
   const cv=document.createElement("canvas");
-  cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:400";
+  cv.style.cssText="position:absolute;left:0;top:0;pointer-events:none";
   const fx=document.createElement("div");
-  fx.style.cssText="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:450";
-  document.body.append(cv,fx);
+  fx.style.cssText="position:absolute;left:0;top:0;pointer-events:none;overflow:hidden";
+  pane.append(cv,fx);
+  const sync=()=>{const mp=L.DomUtil.getPosition(map.getPane("mapPane"))||{x:0,y:0};pane.style.transform="translate3d("+(-mp.x)+"px,"+(-mp.y)+"px,0)";};
+  map.on("move",sync);map.on("zoomend",sync);sync();
   const ctx=cv.getContext("2d");let W,H,flakes=[],dpr=Math.min(devicePixelRatio||1,2);
-  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cv.style.width=fx.style.width=W+"px";cv.style.height=fx.style.height=H+"px";sync();
     const n=Math.round(Math.min(160,W*H/9000));
     flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+0.8,v:Math.random()*0.9+0.5,p:Math.random()*6.28,s:Math.random()*0.02+0.005}));}
   addEventListener("resize",size);size();
   let t=0;
   function snow(){
-    ctx.clearRect(0,0,W,H);
+    sync();ctx.clearRect(0,0,W,H);
     if(on&&!document.hidden){
       t+=1;
       for(const f of flakes){
@@ -600,6 +567,288 @@ render();
   b.className="fixed right-6 z-[1000] w-11 h-11 rounded-full bg-white/95 shadow-lg text-xl flex items-center justify-center hover:bg-sky-50";
   b.style.bottom="calc(7rem + 52px)";
   b.onclick=open;document.body.appendChild(b);
+})();
+
+(function(){
+/* ---------- 卡片貼圖（Canvas 繪製） ---------- */
+const YEAR=new Date().getFullYear();
+const EMOJI_F='"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif';
+const SERIF='Georgia,"Times New Roman","Noto Serif TC",serif';
+const SANS='system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+const mkCv=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c;};
+function rrPath(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function wrapLines(x,text,maxW,maxLines){const out=[];let cur="";for(const ch of [...String(text||"")]){if(ch==="\n"){out.push(cur);cur="";continue;}const t=cur+ch;if(x.measureText(t).width>maxW&&cur){out.push(cur);cur=ch;}else cur=t;}if(cur)out.push(cur);if(out.length>maxLines){out.length=maxLines;out[maxLines-1]=out[maxLines-1].slice(0,-1)+"…";}return out;}
+function fitFont(x,text,make,maxW,start,min){let s=start;x.font=make(s);while(x.measureText(text).width>maxW&&s>min){s-=2;x.font=make(s);}return s;}
+function paper(x,w,h,base){
+  x.fillStyle=base;x.fillRect(0,0,w,h);
+  const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,"rgba(255,255,255,.4)");g.addColorStop(1,"rgba(120,90,50,.12)");x.fillStyle=g;x.fillRect(0,0,w,h);
+  for(let i=0;i<5200;i++){x.fillStyle="rgba("+(90+Math.random()*40|0)+","+(70+Math.random()*30|0)+",40,"+Math.random()*.06+")";x.fillRect(Math.random()*w,Math.random()*h,Math.random()*2+.5,Math.random()*2+.5);}
+  x.lineWidth=.6;for(let i=0;i<140;i++){x.strokeStyle="rgba(150,120,80,"+Math.random()*.05+")";x.beginPath();const a=Math.random()*w,b=Math.random()*h;x.moveTo(a,b);x.lineTo(a+Math.random()*26-13,b+Math.random()*26-13);x.stroke();}
+}
+function snow(x,w,h,n,alpha){x.save();x.fillStyle="rgba(159,18,57,"+alpha+")";x.textAlign="center";x.textBaseline="middle";for(let i=0;i<n;i++){x.font=(18+Math.random()*26|0)+"px "+SANS;x.fillText("❄",70+Math.random()*(w-140),70+Math.random()*(h-140));}x.restore();}
+const enOf=p=>{const c=cinfo(p.country);return c?c[1]:p.country;};
+const titleCN=p=>String(p.title||"").replace(/^[^-–—]*[-–—]\s*/,"")||p.title;
+
+function drawDefaultFront(p,idx){
+  const W=768,H=1024,c=mkCv(W,H),x=c.getContext("2d");paper(x,W,H,"#f7f0e2");
+  x.strokeStyle="#9f1239";x.lineWidth=7;rrPath(x,26,26,W-52,H-52,34);x.stroke();
+  x.strokeStyle="rgba(22,101,52,.75)";x.lineWidth=2.5;rrPath(x,46,46,W-92,H-92,24);x.stroke();
+  snow(x,W,H,9,.12);
+  x.textAlign="center";x.textBaseline="alphabetic";x.fillStyle="#9f1239";x.font="600 24px "+SANS;x.fillText("✦  CHRISTMAS TABLE  "+YEAR+"  ✦",W/2,116);
+  const g=x.createRadialGradient(W/2,430,20,W/2,430,230);g.addColorStop(0,"#fffaf0");g.addColorStop(1,"#f1dfc2");x.fillStyle=g;x.beginPath();x.arc(W/2,430,212,0,7);x.fill();
+  x.strokeStyle="rgba(159,18,57,.4)";x.lineWidth=4;x.setLineDash([2,13]);x.lineCap="round";x.beginPath();x.arc(W/2,430,232,0,7);x.stroke();x.setLineDash([]);
+  x.textBaseline="middle";x.font="250px "+EMOJI_F;x.fillStyle="#000";x.fillText(p.emoji||"🎄",W/2,440);
+  x.textBaseline="alphabetic";x.fillStyle="#7f1d1d";fitFont(x,enOf(p),s=>"italic 700 "+s+"px "+SERIF,W-160,78,34);x.fillText(enOf(p),W/2,764);
+  x.fillStyle="#334155";x.font="600 40px "+SANS;x.fillText(p.country,W/2,826);
+  x.fillStyle="#64748b";x.font="27px "+SANS;wrapLines(x,titleCN(p),W-190,2).forEach((l,i)=>x.fillText(l,W/2,878+i*38));
+  x.strokeStyle="rgba(159,18,57,.35)";x.lineWidth=2;x.beginPath();x.moveTo(W/2-90,H-112);x.lineTo(W/2+90,H-112);x.stroke();
+  x.fillStyle="#9f1239";x.font="600 22px "+SANS;x.fillText("No. "+String(idx+1).padStart(3,"0"),W/2,H-76);
+  return c;
+}
+function drawPhotoFront(im,p,idx){
+  const W=768,H=1024,c=mkCv(W,H),x=c.getContext("2d");paper(x,W,H,"#fbf6ea");
+  const a=34,b=34,pw=W-68,ph=800;
+  x.save();rrPath(x,a,b,pw,ph,22);x.clip();
+  const s=Math.max(pw/im.width,ph/im.height),dw=im.width*s,dh=im.height*s;x.drawImage(im,a+(pw-dw)/2,b+(ph-dh)/2,dw,dh);
+  const v=x.createRadialGradient(W/2,b+ph/2,ph*.35,W/2,b+ph/2,ph*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.16)");x.fillStyle=v;x.fillRect(a,b,pw,ph);
+  x.restore();x.strokeStyle="rgba(0,0,0,.1)";x.lineWidth=2;rrPath(x,a,b,pw,ph,22);x.stroke();
+  x.textAlign="center";x.fillStyle="#7f1d1d";fitFont(x,enOf(p),s=>"italic 700 "+s+"px "+SERIF,W-120,54,28);x.fillText(enOf(p),W/2,b+ph+62);
+  x.fillStyle="#334155";x.font="600 30px "+SANS;wrapLines(x,p.country+"　"+titleCN(p),W-130,2).forEach((l,i)=>x.fillText(l,W/2,b+ph+110+i*40));
+  x.fillStyle="rgba(159,18,57,.7)";x.font="600 18px "+SANS;x.fillText("No. "+String(idx+1).padStart(3,"0"),W/2,H-24);
+  return c;
+}
+function arcText(x,t,cx,cy,r,mid,flip){const ch=[...t],st=(flip?-1:1)*.2;let a=mid-(ch.length-1)*st/2;ch.forEach(c=>{x.save();x.translate(cx+Math.cos(a)*r,cy+Math.sin(a)*r);x.rotate(a+(flip?-Math.PI/2:Math.PI/2));x.fillText(c,0,0);x.restore();a+=st;});}
+function drawBack(p,idx,total){
+  const W=768,H=1024,c=mkCv(W,H),x=c.getContext("2d");paper(x,W,H,"#f3ead6");
+  x.strokeStyle="rgba(120,90,50,.45)";x.lineWidth=3;x.setLineDash([12,9]);rrPath(x,34,34,W-68,H-68,26);x.stroke();x.setLineDash([]);
+  x.textAlign="left";x.textBaseline="alphabetic";x.fillStyle="#7f1d1d";x.font="700 50px "+SERIF;x.fillText("POST CARD",68,128);
+  x.fillStyle="#9f1239";x.font="600 22px "+SANS;x.fillText("聖誕飲食明信片 · "+YEAR,70,166);
+  // 郵票
+  const sx=W-232,sy=70,sw=164,sh=196;x.fillStyle="#fff7ed";x.fillRect(sx,sy,sw,sh);
+  x.fillStyle="#f3ead6";for(let i=0;i<=sw;i+=14){x.beginPath();x.arc(sx+i,sy,5,0,7);x.fill();x.beginPath();x.arc(sx+i,sy+sh,5,0,7);x.fill();}for(let j=0;j<=sh;j+=14){x.beginPath();x.arc(sx,sy+j,5,0,7);x.fill();x.beginPath();x.arc(sx+sw,sy+j,5,0,7);x.fill();}
+  x.strokeStyle="rgba(159,18,57,.6)";x.lineWidth=2;x.strokeRect(sx+12,sy+12,sw-24,sh-24);
+  x.textAlign="center";x.textBaseline="middle";x.font="84px "+EMOJI_F;x.fillStyle="#000";x.fillText(p.emoji||"🎄",sx+sw/2,sy+88);
+  x.textBaseline="alphabetic";x.fillStyle="#9f1239";x.font="700 17px "+SANS;x.fillText("XMAS "+YEAR,sx+sw/2,sy+sh-26);
+  // 郵戳
+  const cx=sx-60,cy=sy+120;x.strokeStyle="rgba(51,65,85,.6)";x.fillStyle="rgba(51,65,85,.7)";x.lineWidth=3.5;x.beginPath();x.arc(cx,cy,78,0,7);x.stroke();x.lineWidth=1.6;x.beginPath();x.arc(cx,cy,60,0,7);x.stroke();
+  x.font="700 17px "+SANS;x.textAlign="center";arcText(x,enOf(p).toUpperCase().slice(0,16),cx,cy,68,-Math.PI/2,false);arcText(x,"MERRY XMAS",cx,cy,68,Math.PI/2,true);
+  x.font="700 24px "+SERIF;x.fillText("DEC",cx,cy-4);x.font="700 22px "+SERIF;x.fillText(String(YEAR),cx,cy+24);
+  x.lineWidth=3;for(let k=0;k<4;k++){x.beginPath();for(let i=0;i<=78;i+=4){const X=cx-158+i,Y=cy-36+k*24+Math.sin(i/9)*6;i?x.lineTo(X,Y):x.moveTo(X,Y);}x.stroke();}
+  // 內容
+  x.textAlign="left";x.fillStyle="#1e293b";fitFont(x,p.country,s=>"700 "+s+"px "+SANS,W-136,64,34);x.fillText(p.country,68,372);
+  x.fillStyle="#9f1239";fitFont(x,enOf(p),s=>"italic 600 "+s+"px "+SERIF,W-136,40,24);x.fillText(enOf(p),68,420);
+  x.strokeStyle="rgba(159,18,57,.4)";x.lineWidth=2;x.beginPath();x.moveTo(68,448);x.lineTo(W-68,448);x.stroke();
+  x.fillStyle="#334155";x.font="600 31px "+SANS;wrapLines(x,titleCN(p),W-136,2).forEach((l,i)=>x.fillText(l,68,498+i*42));
+  x.fillStyle="#475569";x.font="25px "+SANS;wrapLines(x,p.desc,W-136,9).forEach((l,i)=>x.fillText(l,68,606+i*36));
+  x.strokeStyle="rgba(120,90,50,.4)";x.lineWidth=1.6;[H-196,H-142,H-88].forEach(y=>{x.beginPath();x.moveTo(68,y);x.lineTo(W-68,y);x.stroke();});
+  x.fillStyle="rgba(100,80,50,.65)";x.font="italic 22px "+SERIF;x.fillText("To: a lover of Christmas tables",76,H-204);
+  x.textAlign="right";x.font="600 18px "+SANS;x.fillStyle="rgba(159,18,57,.7)";x.fillText("No. "+String(idx+1).padStart(3,"0")+" / "+total,W-68,H-58);
+  return c;
+}
+
+if(!window.THREE){console.warn("Three.js 未載入，使用靜態顯示");window.mount3D=function(c,p){c.innerHTML=p.img?'<img src="'+esc(p.img)+'" style="width:100%;height:100%;object-fit:contain">':'<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:72px">'+esc(p.emoji||"🎄")+'</div>';return{dispose(){c.innerHTML="";}};};return;}
+/* ---------- 3D 收藏卡引擎（Three.js） ---------- */
+const T=window.THREE;
+function rrShape(w,h,r){const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0,false);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,Math.PI/2,false);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,Math.PI/2,Math.PI,false);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5,false);return s;}
+function faceGeo(w,h,r){const g=new T.ShapeGeometry(rrShape(w,h,r),12),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);uv.needsUpdate=true;return g;}
+function makeEnv(R){
+  const sc=new T.Scene(),sky=new T.Mesh(new T.SphereGeometry(10,24,16),new T.MeshBasicMaterial({color:0x1b2540,side:T.BackSide}));sc.add(sky);
+  const panel=(c,k,pos,sx,sy)=>{const m=new T.Mesh(new T.PlaneGeometry(sx,sy),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(pos[0],pos[1],pos[2]);m.lookAt(0,0,0);sc.add(m);return m;};
+  const ps=[panel(0xffffff,4,[4,5,5],5,3),panel(0xffd9a0,2.5,[-6,2,3],3,5),panel(0x9db8ff,2,[0,-4,6],6,2),panel(0xffffff,1.5,[0,8,-4],6,3)];
+  const pm=new T.PMREMGenerator(R),rt=pm.fromScene(sc,.03);pm.dispose();
+  sky.geometry.dispose();sky.material.dispose();ps.forEach(m=>{m.geometry.dispose();m.material.dispose();});return rt;
+}
+function isTransparent(im){try{const s=Math.min(1,96/Math.max(im.width,im.height)),c=mkCv(Math.max(1,im.width*s|0),Math.max(1,im.height*s|0)),x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]<128)n++;return n/(d.length/4)>.04;}catch(e){return false;}}
+
+function createCard3D(container,post,idx,total){
+  const R=new T.WebGLRenderer({antialias:true,alpha:true});
+  const w0=container.clientWidth||280,h0=container.clientHeight||200;
+  R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.setSize(w0,h0,false);
+  R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+  const cv=R.domElement;cv.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none";
+  container.appendChild(cv);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,w0/h0,.1,50);
+  const envRT=makeEnv(R);scene.environment=envRT.texture;
+  scene.add(new T.AmbientLight(0xffffff,.5));
+  const key=new T.PointLight(0xfff1dc,1.1,30);key.position.set(2,2.5,3.5);scene.add(key);
+  const rim=new T.PointLight(0x9db8ff,.7,30);rim.position.set(-3,-1,2.5);scene.add(rim);
+  const aniso=R.capabilities.getMaxAnisotropy?R.capabilities.getMaxAnisotropy():1;
+  const mkTex=c=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=Math.min(8,aniso);t.needsUpdate=true;return t;};
+
+  // 柔和投影
+  const sc2=mkCv(256,256),sx=sc2.getContext("2d"),sg=sx.createRadialGradient(128,128,4,128,128,126);sg.addColorStop(0,"rgba(0,0,0,.6)");sg.addColorStop(.55,"rgba(0,0,0,.22)");sg.addColorStop(1,"rgba(0,0,0,0)");sx.fillStyle=sg;sx.fillRect(0,0,256,256);
+  const shTex=new T.CanvasTexture(sc2),shGeo=new T.PlaneGeometry(2.3,.8),shMat=new T.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false,opacity:.7});
+  const shadow=new T.Mesh(shGeo,shMat);shadow.rotation.x=-Math.PI/2;scene.add(shadow);
+
+  function buildCard(frontC,backC){
+    const w=1.5,h=2.0,r=.11,TH=.08,bv=.012,owned=[],g=new T.Group();
+    const eg=new T.ExtrudeGeometry(rrShape(w,h,r),{depth:TH-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:3,curveSegments:14});
+    eg.translate(0,0,-(TH-2*bv)/2);
+    const bm=new T.MeshPhysicalMaterial({color:0xf0e6cf,roughness:.7,clearcoat:.2,clearcoatRoughness:.6});
+    const ft=mkTex(frontC),bt=mkTex(backC),fg=faceGeo(w,h,r),bg=faceGeo(w,h,r);
+    const fm=new T.Mesh(fg,new T.MeshPhysicalMaterial({map:ft,roughness:.4,clearcoat:.9,clearcoatRoughness:.2}));fm.position.z=TH/2+.0012;
+    const bk=new T.Mesh(bg,new T.MeshPhysicalMaterial({map:bt,roughness:.55,clearcoat:.55,clearcoatRoughness:.3}));bk.rotation.y=Math.PI;bk.position.z=-TH/2-.0012;
+    g.add(new T.Mesh(eg,bm),fm,bk);owned.push(eg,bm,ft,bt,fg,bg,fm.material,bk.material);
+    return{group:g,w:w,h:h,owned:owned};
+  }
+  function buildBadge(im){ // 透明去背 PNG → 多層堆疊的壓克力徽章
+    const pad=26,s=Math.min(1,900/Math.max(im.width,im.height)),iw=Math.round(im.width*s),ih=Math.round(im.height*s),cw=iw+pad*2,ch=ih+pad*2;
+    const sil=mkCv(cw,ch),sx2=sil.getContext("2d");
+    for(let a=0;a<28;a++){const an=a/28*6.2832;sx2.drawImage(im,pad+Math.cos(an)*pad*.8,pad+Math.sin(an)*pad*.8,iw,ih);}
+    sx2.drawImage(im,pad,pad,iw,ih);sx2.globalCompositeOperation="source-in";sx2.fillStyle="#f1f5f9";sx2.fillRect(0,0,cw,ch);
+    const full=mkCv(cw,ch),fx=full.getContext("2d");fx.drawImage(sil,0,0);fx.drawImage(im,pad,pad,iw,ih);
+    const asp=cw/ch;let H=2.0,W=H*asp;if(W>2.2){W=2.2;H=W/asp;}
+    const g=new T.Group(),owned=[],ft=mkTex(full),st=mkTex(sil),pg=new T.PlaneGeometry(W,H),N=8,TH=.16;owned.push(ft,st,pg);
+    for(let i=0;i<N;i++){
+      const z=-TH/2+i*TH/(N-1);let m;
+      if(i===N-1){m=new T.MeshPhysicalMaterial({map:ft,alphaTest:.5,roughness:.3,clearcoat:1,clearcoatRoughness:.12});}
+      else if(i===0){m=new T.MeshPhysicalMaterial({map:ft,alphaTest:.5,roughness:.35,clearcoat:.8,clearcoatRoughness:.2});}
+      else{m=new T.MeshPhysicalMaterial({map:st,alphaTest:.5,color:0xdbe7f5,roughness:.22,clearcoat:.6,side:T.DoubleSide});}
+      owned.push(m);const mesh=new T.Mesh(pg,m);mesh.position.z=z;if(i===0)mesh.rotation.y=Math.PI;g.add(mesh);
+    }
+    return{group:g,w:W,h:H,owned:owned};
+  }
+
+  let grp=null,owned=[],ow=1.5,oh=2.0,dead=false;
+  function fit(){const a=cv.clientWidth/Math.max(1,cv.clientHeight),th=Math.tan(cam.fov*Math.PI/360),d=Math.max((oh+.6)/2,ow*1.12/2/a)/th/.92;cam.aspect=a;cam.position.set(0,-.1,d);cam.lookAt(0,-.1,0);cam.updateProjectionMatrix();shadow.position.y=-(oh/2+.24);}
+  function setObj(o){if(grp){scene.remove(grp);owned.forEach(x=>x.dispose&&x.dispose());}grp=o.group;owned=o.owned;ow=o.w;oh=o.h;scene.add(grp);fit();}
+  setObj(buildCard(drawDefaultFront(post,idx),drawBack(post,idx,total)));
+
+  let note=null;
+  function say(t){note=document.createElement("div");note.textContent=t;note.style.cssText="position:absolute;left:8px;right:8px;top:8px;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;text-align:center;pointer-events:none;z-index:2";container.appendChild(note);setTimeout(()=>note&&note.remove(),4500);}
+  if(post.img){
+    const im=new Image();im.crossOrigin="anonymous";
+    im.onload=()=>{if(dead)return;try{setObj(isTransparent(im)?buildBadge(im):buildCard(drawPhotoFront(im,post,idx),drawBack(post,idx,total)));}catch(e){say("圖片無法轉成 3D，已使用預設卡片");}};
+    im.onerror=()=>{if(!dead)say("這張圖片的網站不允許 3D 讀取，已使用預設卡片（建議改用上傳圖片）");};
+    im.src=post.img;
+  }
+
+  // 互動：拖曳翻轉 + 慣性
+  let drag=false,moved=0,lx=0,ly=0,t0=0,vy=0,vx=0,ry=.45,rx=-.05,flipT=null,mx=0,my=0,time=0,last=performance.now(),raf=0;
+  cv.addEventListener("pointerdown",e=>{drag=true;moved=0;lx=e.clientX;ly=e.clientY;t0=performance.now();vy=vx=0;flipT=null;try{cv.setPointerCapture(e.pointerId);}catch(_){}cv.style.cursor="grabbing";e.preventDefault();});
+  cv.addEventListener("pointermove",e=>{
+    const r=cv.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2;
+    if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+    ry+=dx*.011;rx=Math.max(-1.1,Math.min(1.1,rx+dy*.008));vy=dx*.011;vx=dy*.008;
+  });
+  const up=()=>{if(!drag)return;drag=false;cv.style.cursor="grab";if(moved<6&&performance.now()-t0<350){flipT=(Math.round(ry/Math.PI)+1)*Math.PI;vy=vx=0;}};
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  cv.addEventListener("pointerleave",()=>{mx=my=0;});
+  const ro=new ResizeObserver(()=>{const w=container.clientWidth,h=container.clientHeight;if(!w||!h)return;R.setSize(w,h,false);fit();});ro.observe(container);
+
+  function tick(now){
+    if(dead)return;raf=requestAnimationFrame(tick);
+    const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
+    if(!drag){
+      if(flipT!==null){ry+=(flipT-ry)*Math.min(1,dt*9);if(Math.abs(flipT-ry)<.003){ry=flipT;flipT=null;}}
+      else{ry+=vy*dt*60;vy*=Math.pow(.04,dt);}
+      rx+=vx*dt*60;vx*=Math.pow(.04,dt);rx+=(-.05-rx)*Math.min(1,dt*1.8);
+    }
+    const bob=Math.sin(time*1.5)*.045;
+    if(grp){grp.rotation.y=ry+Math.sin(time*.8)*.05;grp.rotation.x=rx+Math.cos(time*.9)*.025;grp.rotation.z=Math.sin(time*1.1)*.012;grp.position.y=bob;}
+    shadow.scale.set(1-bob*1.2,1-bob*1.2,1);shMat.opacity=.7-bob*1.4;
+    key.position.x+=(mx*2.4+1.5-key.position.x)*.08;key.position.y+=(2.5-my*2-key.position.y)*.08;
+    R.render(scene,cam);
+  }
+  raf=requestAnimationFrame(tick);
+
+  return{dispose(){
+    if(dead)return;dead=true;cancelAnimationFrame(raf);ro.disconnect();
+    if(grp){scene.remove(grp);owned.forEach(x=>x.dispose&&x.dispose());}
+    shGeo.dispose();shMat.dispose();shTex.dispose();envRT.dispose();
+    R.dispose();try{R.forceContextLoss();}catch(e){}
+    if(cv.parentNode)cv.parentNode.removeChild(cv);if(note)note.remove();
+  }};
+}
+window.mount3D=function(container,post,idx,total){
+  try{return createCard3D(container,post,idx,total);}
+  catch(err){
+    console.warn("3D 初始化失敗，改用靜態顯示",err);
+    container.innerHTML=post.img?'<img src="'+esc(post.img)+'" style="width:100%;height:100%;object-fit:contain">':'<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:72px">'+esc(post.emoji||"🎄")+'</div>';
+    return{dispose(){container.innerHTML="";}};
+  }
+};
+
+})();
+
+/* ---------- 洲別篩選 / 隨機探索 / 3D 預覽與放大檢視 ---------- */
+(function(){
+  // 洲別篩選標籤
+  const bar=document.createElement("div");
+  bar.className="fixed left-4 z-[1000] flex gap-2 overflow-x-auto pb-1";bar.style.cssText="top:5.4rem;right:4.6rem;scrollbar-width:none";
+  document.body.appendChild(bar);
+  const NAMES=["全部","歐洲","亞洲","美洲","大洋洲","非洲"];
+  const VIEWS={"全部":[[25,15],2],"歐洲":[[52,15],4],"亞洲":[[30,85],3],"美洲":[[12,-78],3],"大洋洲":[[-20,165],3],"非洲":[[3,22],3]};
+  window.__chips=function(){
+    bar.innerHTML=NAMES.map(c=>{
+      const n=c==="全部"?posts.length:posts.filter(p=>CONT[p.country]===c).length,on=c===cont;
+      return '<button data-c="'+c+'" class="shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold shadow transition '+(on?"bg-red-500 text-white":"bg-white/95 text-slate-700 hover:bg-red-50")+'">'+c+' <span class="'+(on?"opacity-80":"text-slate-400")+'">'+n+'</span></button>';
+    }).join("");
+  };
+  bar.addEventListener("click",e=>{
+    const b=e.target.closest("[data-c]");if(!b)return;
+    cont=b.dataset.c;map.closePopup();render();
+    const v=VIEWS[cont];map.flyTo(v[0],Math.max(2,v[1]-(innerWidth<600&&v[1]>2?1:0)),{duration:1.2});
+  });
+  L.DomEvent.disableClickPropagation(bar);
+
+  // 隨機探索
+  let lastR=null;
+  $("rnd").onclick=()=>{
+    const vis=visible();if(!vis.length)return;
+    let p;do{p=vis[Math.random()*vis.length|0];}while(vis.length>1&&p.id===lastR);
+    lastR=p.id;fly(p.id);
+    const b=$("rnd");b.classList.add("animate-bounce");setTimeout(()=>b.classList.remove("animate-bounce"),700);
+  };
+
+  // 放大檢視 Modal
+  const vw=document.createElement("div");vw.id="vw";
+  vw.innerHTML='<div class="box">'+
+    '<button id="vwX" class="x" type="button" title="關閉">✕</button>'+
+    '<div class="stage"><div id="vwC" class="vwc"></div><div class="hint">DRAG TO FLIP</div></div>'+
+    '<div class="info"><div class="body"><span id="vwTag" class="inline-block text-xs bg-red-50 text-red-600 rounded-full px-3 py-1 mb-3"></span><h2 id="vwTitle" class="text-xl sm:text-2xl font-bold text-slate-800 mb-3 leading-snug"></h2><p id="vwDesc" class="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line"></p></div>'+
+      '<div class="nav"><button id="vwPrev" type="button">← 上一個國家</button><button id="vwMap" type="button" class="sq" title="在地圖上看">📍</button><button id="vwNext" type="button">下一個國家 →</button></div>'+
+      '<div id="vwCount" style="text-align:center;font-size:11px;color:#94a3b8;padding-bottom:8px"></div></div></div>';
+  document.body.appendChild(vw);
+  const g=id=>vw.querySelector("#"+id);
+  let vList=[],vi=0,vCard=null;
+  function show(i){
+    vi=(i+vList.length)%vList.length;const p=vList[vi],c=cinfo(p.country);
+    if(vCard){vCard.dispose();vCard=null;}
+    g("vwTag").textContent="📍 "+p.country+(c?" · "+c[1]:"");g("vwTitle").textContent=p.title;g("vwDesc").textContent=p.desc;
+    g("vwCount").textContent=(vi+1)+" / "+vList.length;g("vwDesc").parentNode.scrollTop=0;
+    vCard=window.mount3D(g("vwC"),p,posts.indexOf(p),posts.length);
+  }
+  function openViewer(id){
+    vList=visible().slice();let i=vList.findIndex(p=>p.id===id);
+    if(i<0){vList=posts.slice();i=vList.findIndex(p=>p.id===id);}if(i<0)return;
+    vw.classList.add("on");show(i);
+  }
+  function closeViewer(){vw.classList.remove("on");if(vCard){vCard.dispose();vCard=null;}}
+  const open=()=>vw.classList.contains("on");
+  g("vwX").onclick=closeViewer;vw.addEventListener("mousedown",e=>{if(e.target===vw)closeViewer();});
+  g("vwPrev").onclick=()=>show(vi-1);g("vwNext").onclick=()=>show(vi+1);
+  g("vwMap").onclick=()=>{const id=vList[vi].id;closeViewer();fly(id);};
+  document.addEventListener("keydown",e=>{if(!open())return;if(e.key==="Escape")closeViewer();else if(e.key==="ArrowLeft")show(vi-1);else if(e.key==="ArrowRight")show(vi+1);});
+
+  // 地圖 Popup 內嵌 3D
+  map.on("popupopen",e=>{
+    const root=e.popup.getElement(),holder=root&&root.querySelector(".c3d");if(!holder)return;
+    const p=posts.find(x=>x.id===holder.dataset.id);if(!p)return;
+    const wrap=holder.parentElement;
+    L.DomEvent.disableClickPropagation(wrap);L.DomEvent.disableScrollPropagation(wrap);
+    ["pointerdown","mousedown","touchstart","wheel"].forEach(t=>wrap.addEventListener(t,ev=>ev.stopPropagation(),{passive:true}));
+    if(e.popup._c3d)e.popup._c3d.dispose();
+    e.popup._c3d=window.mount3D(holder,p,posts.indexOf(p),posts.length);
+  });
+  document.addEventListener("click",e=>{
+    const z=e.target.closest&&e.target.closest("[data-zoom]");if(!z)return;
+    e.preventDefault();e.stopPropagation();
+    try{const id=z.dataset.zoom;map.closePopup();openViewer(id);}
+    catch(err){console.error(err);alert("無法開啟放大檢視："+err.message);}
+  },true);
+  map.on("popupclose",e=>{if(e.popup._c3d){e.popup._c3d.dispose();e.popup._c3d=null;}});
+  render();
 })();
 </script>
 </body>
